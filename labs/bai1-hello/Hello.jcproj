@@ -1,0 +1,42 @@
+<JavaCardProject name="Hello" version="2">
+<USER location="src/">
+<PKG name="lab.hello" aid="F0 4C 41 42 01" major="1" minor="0">
+<APPLET aid="F0 4C 41 42 01 01" instanceaid="" parameter="" authority="00" privileges="--------" index="0" name="HelloApplet"/>
+</PKG>
+</USER>
+<BuildPropertyConfig>
+<JCKit_Option>
+<OutType>EXP JCA CAP</OutType>
+<_SupportInt>0</_SupportInt>
+<_verbos>0</_verbos>
+<_nowarn>0</_nowarn>
+<_debug>1</_debug>
+<_nobanner>0</_nobanner>
+<_noverify>0</_noverify>
+<_mask>0</_mask>
+<_Adddition/>
+<ExportPaths>
+<path>D:/JavaCard/tools/JCIDE/SDK/Tools/ChipPack/JAVACOS/lib/java_card_kit/305u3/export_files/api_export_files</path>
+</ExportPaths>
+</JCKit_Option>
+<JavaCompilerOption>
+<_Source>1.5</_Source>
+<_Target>1.5</_Target>
+<_Encoding>UTF-8</_Encoding>
+<_GenAllDegugInfo>1</_GenAllDegugInfo>
+<_GenNoWarnings>0</_GenNoWarnings>
+<_OutputAboutCompilerDoing>0</_OutputAboutCompilerDoing>
+<_OutputWhereDeprecatedApisAre>1</_OutputWhereDeprecatedApisAre>
+<_Adddition>-sourcepath "D:/JavaCard/labs/bai1-hello/src"</_Adddition>
+<directives/>
+</JavaCompilerOption>
+<Buildpaths>
+<ClasspathEntry>
+<CPE_LIBRARY path="../../tools/JCIDE/../../tools/JCIDE/SDK/Tools/ChipPack/JAVACOS/lib/java_card_kit/305u3/lib/api_classic.jar" attach_path="../../tools/JCIDE/../../tools/JCIDE/SDK/Tools/ChipPack/JAVACOS/lib/java_card_kit/305u3/lib/api_classic.jar" export_files=".jcide/unzip/de44a0dbf503efa6aafc5744ed93b890"/>
+</ClasspathEntry>
+<ConvertorBinDirPath>D:/JavaCard/labs/bai1-hello/bin/Debug</ConvertorBinDirPath>
+</Buildpaths>
+<ConverterInfo ConverterKid="FTSAFE" ConverterName="ft305_for_classic"/>
+</BuildPropertyConfig>
+<solution_relate_to_project/>
+</JavaCardProject>

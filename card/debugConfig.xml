@@ -1,0 +1,6 @@
+<JavaCardProject name="ReleasePass">
+<USER><PKG name="releasepass.card" aid="F0 52 45 4C 50 41 53 53" major="1" minor="0">
+<APPLET aid="F0 52 45 4C 50 41 53 53 01" instanceaid="" parameter="" authority="00" privileges="--------" name="ReleasePassApplet"/>
+<APPLET aid="F0 52 45 4C 50 41 53 53 02" instanceaid="" parameter="" authority="00" privileges="--------" name="CapabilityApplet"/>
+</PKG><Libs/></USER><DebugInfo><Protocol name="T1"/></DebugInfo>
+</JavaCardProject>

@@ -1,0 +1,11 @@
+<JavaCardSolution name="ReleasePass">
+    <JavaCardProjects>
+        <JavaCardProject path="card/ReleasePass.jcproj" />
+    </JavaCardProjects>
+    <Build>
+        <BuildDependon />
+    </Build>
+    <Platform>
+        <ChipPack Name="JAVACOS" />
+    </Platform>
+</JavaCardSolution>

@@ -1,0 +1,1201 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "ReleasePass Local Card Bridge",
+    "version": "0.6.0"
+  },
+  "paths": {
+    "/health": {
+      "get": {
+        "summary": "Health",
+        "operationId": "health_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/readers": {
+      "get": {
+        "summary": "Readers",
+        "operationId": "readers_readers_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": [],
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/connect": {
+      "post": {
+        "summary": "Connect",
+        "operationId": "connect_connect_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Reader"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": [],
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/enrollments/prepare": {
+      "post": {
+        "summary": "Prepare",
+        "operationId": "prepare_enrollments_prepare_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PrepareEnrollment"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": [],
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/enrollments/personalize": {
+      "post": {
+        "summary": "Personalize",
+        "operationId": "personalize_enrollments_personalize_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Personalize"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": [],
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/verify-pin": {
+      "post": {
+        "summary": "Verify",
+        "operationId": "verify_verify_pin_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Pin"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": [],
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/storage": {
+      "get": {
+        "summary": "Storage",
+        "operationId": "storage_storage_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": [],
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/profile": {
+      "get": {
+        "summary": "Read Profile",
+        "operationId": "read_profile_profile_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": [],
+            "HTTPBearer": []
+          }
+        ]
+      },
+      "post": {
+        "summary": "Update Profile",
+        "operationId": "update_profile_profile_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ContactProfile"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": [],
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/profile/sync": {
+      "post": {
+        "summary": "Sync Profile",
+        "operationId": "sync_profile_profile_sync_post",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": [],
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/change-pin": {
+      "post": {
+        "summary": "Change Pin",
+        "operationId": "change_pin_change_pin_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChangePin"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": [],
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/receipts": {
+      "get": {
+        "summary": "Receipts",
+        "operationId": "receipts_receipts_get",
+        "security": [
+          {
+            "APIKeyHeader": [],
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 0,
+              "title": "Offset"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 8,
+              "title": "Limit"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/receipts/{index}": {
+      "get": {
+        "summary": "Receipt",
+        "operationId": "receipt_receipts__index__get",
+        "security": [
+          {
+            "APIKeyHeader": [],
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "index",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Index"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/receipts/archive": {
+      "post": {
+        "summary": "Archive Receipts",
+        "operationId": "archive_receipts_receipts_archive_post",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": [],
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/capabilities": {
+      "get": {
+        "summary": "Capabilities",
+        "operationId": "capabilities_capabilities_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": [],
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/quota": {
+      "get": {
+        "summary": "Quota",
+        "operationId": "quota_quota_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": [],
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/quota/reconcile": {
+      "post": {
+        "summary": "Quota Reconcile",
+        "operationId": "quota_reconcile_quota_reconcile_post",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": [],
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/quota/claim": {
+      "post": {
+        "summary": "Quota Claim",
+        "operationId": "quota_claim_quota_claim_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/QuotaClaim"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": [],
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/profile/photo": {
+      "get": {
+        "summary": "Read Photo",
+        "operationId": "read_photo_profile_photo_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": [],
+            "HTTPBearer": []
+          }
+        ]
+      },
+      "post": {
+        "summary": "Write Photo",
+        "operationId": "write_photo_profile_photo_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Photo"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": [],
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/control/sync": {
+      "post": {
+        "summary": "Sync Control",
+        "operationId": "sync_control_control_sync_post",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": [],
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/decisions/sign": {
+      "post": {
+        "summary": "Sign Decision",
+        "operationId": "sign_decision_decisions_sign_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Decision"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": [],
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/decisions/complete": {
+      "post": {
+        "summary": "Recover Decision",
+        "operationId": "recover_decision_decisions_complete_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CompleteDecision"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": [],
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/deployments/{deployment_id}/run": {
+      "post": {
+        "summary": "Run Deployment",
+        "operationId": "run_deployment_deployments__deployment_id__run_post",
+        "security": [
+          {
+            "APIKeyHeader": [],
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "deployment_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Deployment Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/session": {
+      "get": {
+        "summary": "Session",
+        "operationId": "session_session_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": [],
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/disconnect": {
+      "post": {
+        "summary": "Disconnect",
+        "operationId": "disconnect_disconnect_post",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": [],
+            "HTTPBearer": []
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ChangePin": {
+        "properties": {
+          "old_pin": {
+            "type": "string",
+            "maxLength": 12,
+            "minLength": 6,
+            "format": "password",
+            "title": "Old Pin",
+            "writeOnly": true
+          },
+          "new_pin": {
+            "type": "string",
+            "maxLength": 12,
+            "minLength": 6,
+            "format": "password",
+            "title": "New Pin",
+            "writeOnly": true
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "old_pin",
+          "new_pin"
+        ],
+        "title": "ChangePin"
+      },
+      "CompleteDecision": {
+        "properties": {
+          "receipt_index": {
+            "type": "integer",
+            "maximum": 31.0,
+            "minimum": 0.0,
+            "title": "Receipt Index"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "receipt_index"
+        ],
+        "title": "CompleteDecision"
+      },
+      "ContactProfile": {
+        "properties": {
+          "job_title": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 128
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Job Title"
+          },
+          "display_name": {
+            "type": "string",
+            "maxLength": 128,
+            "title": "Display Name",
+            "default": ""
+          },
+          "email": {
+            "type": "string",
+            "maxLength": 128,
+            "title": "Email",
+            "default": ""
+          },
+          "department": {
+            "type": "string",
+            "maxLength": 128,
+            "title": "Department",
+            "default": ""
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "ContactProfile"
+      },
+      "Decision": {
+        "properties": {
+          "pin": {
+            "type": "string",
+            "maxLength": 12,
+            "minLength": 6,
+            "format": "password",
+            "title": "Pin",
+            "writeOnly": true
+          },
+          "challenge_id": {
+            "type": "string",
+            "pattern": "^[0-9a-fA-F-]{36}$",
+            "title": "Challenge Id"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "pin",
+          "challenge_id"
+        ],
+        "title": "Decision"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "Personalize": {
+        "properties": {
+          "pin": {
+            "type": "string",
+            "maxLength": 12,
+            "minLength": 6,
+            "format": "password",
+            "title": "Pin",
+            "writeOnly": true
+          },
+          "enrollment_id": {
+            "type": "string",
+            "title": "Enrollment Id"
+          },
+          "profile": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Profile"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "pin",
+          "enrollment_id"
+        ],
+        "title": "Personalize"
+      },
+      "Photo": {
+        "properties": {
+          "mime_type": {
+            "type": "string",
+            "pattern": "^image/(png|jpeg)$",
+            "title": "Mime Type"
+          },
+          "image_base64": {
+            "type": "string",
+            "maxLength": 42668,
+            "minLength": 4,
+            "title": "Image Base64"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "mime_type",
+          "image_base64"
+        ],
+        "title": "Photo"
+      },
+      "Pin": {
+        "properties": {
+          "pin": {
+            "type": "string",
+            "maxLength": 12,
+            "minLength": 6,
+            "format": "password",
+            "title": "Pin",
+            "writeOnly": true
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "pin"
+        ],
+        "title": "Pin"
+      },
+      "PrepareEnrollment": {
+        "properties": {
+          "user_id": {
+            "type": "string",
+            "title": "User Id"
+          },
+          "key_validity_days": {
+            "type": "integer",
+            "maximum": 365.0,
+            "minimum": 1.0,
+            "title": "Key Validity Days",
+            "default": 365
+          },
+          "pin_validity_days": {
+            "type": "integer",
+            "maximum": 365.0,
+            "minimum": 1.0,
+            "title": "Pin Validity Days",
+            "default": 180
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "user_id"
+        ],
+        "title": "PrepareEnrollment"
+      },
+      "Profile": {
+        "properties": {
+          "job_title": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 128
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Job Title"
+          },
+          "display_name": {
+            "type": "string",
+            "maxLength": 128,
+            "title": "Display Name",
+            "default": ""
+          },
+          "employee_code": {
+            "type": "string",
+            "maxLength": 64,
+            "title": "Employee Code",
+            "default": ""
+          },
+          "email": {
+            "type": "string",
+            "maxLength": 128,
+            "title": "Email",
+            "default": ""
+          },
+          "department": {
+            "type": "string",
+            "maxLength": 128,
+            "title": "Department",
+            "default": ""
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "Profile"
+      },
+      "QuotaClaim": {
+        "properties": {
+          "pin": {
+            "type": "string",
+            "maxLength": 12,
+            "minLength": 6,
+            "format": "password",
+            "title": "Pin",
+            "writeOnly": true
+          },
+          "grant_id": {
+            "type": "string",
+            "pattern": "^[0-9a-fA-F-]{36}$",
+            "title": "Grant Id"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "pin",
+          "grant_id"
+        ],
+        "title": "QuotaClaim"
+      },
+      "Reader": {
+        "properties": {
+          "reader": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Reader"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "reader"
+        ],
+        "title": "Reader"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    },
+    "securitySchemes": {
+      "APIKeyHeader": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-Bridge-Token"
+      },
+      "HTTPBearer": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    }
+  }
+}

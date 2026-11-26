@@ -1,0 +1,5 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.releasepass.demo.test">
+    <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="32" />
+    <application android:label="ReleasePass Android acceptance" android:debuggable="true" />
+    <instrumentation android:name="com.releasepass.demo.test.Acceptance" android:targetPackage="com.releasepass.demo" android:functionalTest="true" />
+</manifest>

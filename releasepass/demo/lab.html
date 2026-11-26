@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ReleasePass · Demo phát hành</title>
+  <link rel="stylesheet" href="lab.css"><script src="lab.js" defer></script>
+</head>
+<body>
+  <header><h1>ReleasePass — Demo lab</h1><p>Oracle Java Card → Windows PC/SC → Backend → Runner → Android Emulator</p><a href="./">Màn hình thẻ</a> · <a href="/docs" target="_blank" rel="noopener">API backend</a></header>
+  <p id="message" role="status">Đang mở phiên demo…</p>
+  <p id="key-lifetime" role="status">Đang kiểm tra hạn khóa thẻ…</p>
+  <details><summary>Admin: chu kỳ hệ thống tự thay khóa</summary>
+    <label>Chu kỳ (1–365 ngày)<input id="rotation-days" type="number" min="1" max="365" value="365"></label>
+    <button id="save-rotation-policy">Lưu chu kỳ thay khóa</button>
+    <p>Admin chỉ chọn chu kỳ. Khi đến hạn, applet tự sinh khóa mới ở lần chủ thẻ xác thực PIN tiếp theo. Rút ngắn chu kỳ có thể làm khóa hiện tại hết hạn sớm; tăng chu kỳ không kéo dài khóa đã cấp.</p>
+  </details>
+  <p id="pin-lifetime" role="status">Đang kiểm tra hạn đổi PIN…</p>
+  <details><summary>Admin chỉnh chu kỳ đổi PIN</summary>
+    <label>Số ngày giữa hai lần đổi PIN<input id="pin-days" type="number" min="1" max="365" value="180"></label>
+    <button id="save-pin-policy">Lưu chu kỳ đổi PIN</button>
+    <p>Mặc định 180 ngày, khoảng 6 tháng. PIN mới phải khác PIN hiện tại và PIN của lần đổi gần nhất.</p>
+  </details>
+  <section><h2>1. Tạo yêu cầu bằng vai trò Developer</h2>
+    <p id="target">Đích chưa được cấu hình.</p>
+    <label>APK đã được backend kiểm tra<select id="artifact"></select></label>
+    <p id="artifact-info" class="mono"></p>
+    <label>Lý do<input id="reason" value="Kiểm tra phát hành trong lab" minlength="3" maxlength="500"></label>
+    <button id="create">Tạo và gửi yêu cầu phát hành</button><button id="refresh">Đọc lại lịch sử</button>
+    <p id="selected-request">Chưa chọn yêu cầu.</p>
+  </section>
+  <section><h2>2. Ký bằng thẻ của Approver</h2>
+    <button id="connect">Kết nối thẻ Oracle</button><button id="disconnect">Ngắt thẻ</button>
+    <p id="card-state">Chưa kết nối.</p>
+    <button id="challenge">Lấy bản mô tả để ký duyệt</button><button id="revoke">Tạo bản mô tả hủy duyệt</button>
+    <pre id="descriptor">Bản mô tả sẽ hiện ở đây trước khi ký.</pre>
+    <label>PIN thẻ<input id="pin" type="password" inputmode="numeric" minlength="6" maxlength="12" autocomplete="off"></label>
+    <button id="fill-pin" hidden>Điền PIN demo</button><button id="sign">Ký quyết định đang hiển thị</button>
+    <p>PIN chỉ gửi tới bridge cục bộ. Mỗi quyết định mới cần nhập lại PIN. Nhập sai làm giảm lượt thử trên thẻ.</p>
+  </section>
+  <section><h2>3. Cài bằng vai trò Operator</h2>
+    <p id="approval-state">Chưa có approval được chọn.</p>
+    <button id="prepare">Chuẩn bị cài</button><button id="run">Chạy cài / đối soát job</button>
+    <p id="job-state">Chưa có job. Approval được tiêu thụ khi commit, kết quả được đối chiếu bằng APK kéo lại từ emulator.</p>
+    <button id="emergency">Admin hủy khẩn cấp approval chưa dùng</button>
+  </section>
+  <section><h2>Yêu cầu và approval</h2><div class="table-scroll"><table><thead><tr><th>Yêu cầu</th><th>Action</th><th>Revision</th><th>Trạng thái</th><th>Approval</th><th></th></tr></thead><tbody id="requests"></tbody></table></div></section>
+  <section><h2>Lịch sử cài và rollback</h2><p id="current-state">Đang đọc phiên bản hiện hành…</p>
+    <p>Chọn một deployment thành công cũ để tạo yêu cầu rollback. Sau đó lấy bản mô tả, nhập PIN và ký riêng.</p>
+    <div class="table-scroll"><table><thead><tr><th>Deployment</th><th>Phiên bản</th><th>Trạng thái</th><th>Hash thực tế</th><th></th></tr></thead><tbody id="deployments"></tbody></table></div>
+  </section>
+  <section><h2>Hồ sơ và PIN trên thẻ</h2><button id="read-card">Xác thực PIN và đọc hồ sơ / biên nhận</button>
+    <button id="archive-receipts">Lưu lịch sử và giải phóng bộ nhớ thẻ</button><label>Vị trí bắt đầu lịch sử<input id="archive-offset" type="number" min="0" value="0"></label><button id="read-archived">Xem lịch sử đã lưu từ tất cả thẻ của tôi</button>
+    <label>Tên hiển thị<input id="display-name" maxlength="128"></label><label>Email<input id="email" maxlength="128"></label><label>Đơn vị<input id="department" maxlength="128"></label>
+    <button id="save-profile">Lưu hồ sơ vào thẻ</button><button id="sync-profile">Đồng bộ hồ sơ về backend</button>
+    <p id="employee-code"></p><pre id="receipts">Chưa đọc biên nhận.</pre>
+    <label>Chỉ số biên nhận cần gửi lại khi mất phản hồi<input id="receipt-index" type="number" min="0" max="31" value="0"></label>
+    <button id="recover">Gửi lại biên nhận đã ký</button>
+    <details id="change-pin-panel"><summary>Đổi PIN và mã hóa lại dữ liệu</summary>
+      <p>Điền PIN cũ ở ô PIN phía trên. Đổi thành công sẽ kết thúc phiên, cần kết nối và xác thực bằng PIN mới.</p>
+      <label>PIN mới<input id="new-pin" type="password" inputmode="numeric" minlength="6" maxlength="12" autocomplete="off"></label>
+      <label>Nhập lại PIN mới<input id="confirm-pin" type="password" inputmode="numeric" minlength="6" maxlength="12" autocomplete="off"></label>
+      <button id="change-pin">Đổi PIN</button>
+    </details>
+  </section>
+  <section><h2>Nhật ký phiên</h2><ol id="events" aria-live="polite"></ol><button id="logout">Ngắt thẻ và đăng xuất tất cả vai trò demo</button></section>
+  <footer>Demo dùng các tài khoản lab có sẵn. API kiểm tra quyền của từng vai trò ở mỗi thao tác.</footer>
+</body>
+</html>

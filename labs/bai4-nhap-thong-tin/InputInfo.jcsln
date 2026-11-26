@@ -1,0 +1,11 @@
+<JavaCardSolution name="InputInfo">
+    <JavaCardProjects>
+        <JavaCardProject path="InputInfo.jcproj" />
+    </JavaCardProjects>
+    <Build>
+        <BuildDependon />
+    </Build>
+    <Platform>
+        <ChipPack Name="JAVACOS" />
+    </Platform>
+</JavaCardSolution>

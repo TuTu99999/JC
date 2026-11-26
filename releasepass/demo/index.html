@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Trải nghiệm thẻ Java Card ReleasePass qua Oracle Simulator và Windows PC/SC.">
+  <title>ReleasePass · Thẻ thông minh</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="./" aria-label="ReleasePass trang chính"><span class="brand-mark">rp<span>↗</span></span>ReleasePass<span class="brand-dot">.</span></a>
+    <div class="workspace-label">KHÔNG GIAN THỬ NGHIỆM</div>
+    <div class="nav-current"><span aria-hidden="true">▣</span> Thẻ thông minh <span class="nav-dot"></span></div>
+    <div class="sidebar-note"><span class="small-label">MÔI TRƯỜNG CỤC BỘ</span><strong>Oracle Simulator 26.0</strong><p>Java Card applet<br>Windows PC/SC</p><span class="phase-tag">PHASE 03–06</span></div>
+    <div class="sidebar-footer">Một chiếc thẻ.<br>Một danh tính duyệt phát hành.</div>
+  </aside>
+
+  <main>
+    <header class="topbar"><span>ReleasePass <span class="breadcrumb">/</span> Thiết bị của bạn</span><button id="account-button" class="account-button" type="button"><span class="avatar" id="avatar">?</span><span id="account-name">Đăng nhập</span><span aria-hidden="true">⌄</span></button></header>
+    <section class="page-heading"><div><div class="eyebrow">JAVA CARD · LIVE DEMO</div><h1>Thẻ của bạn<span>.</span></h1><p>Kết nối, xác thực và khám phá danh tính trên thẻ.</p></div><span class="local-badge"><span class="status-dot"></span> LOCALHOST</span></section>
+
+    <section class="service-strip" aria-label="Trạng thái các dịch vụ">
+      <div class="service-item"><span class="service-icon" aria-hidden="true">↗</span><div><span class="small-label">BACKEND</span><strong id="backend-health">Đang kiểm tra…</strong></div><span id="backend-dot" class="status-dot pending"></span></div>
+      <div class="service-item"><span class="service-icon" aria-hidden="true">⇄</span><div><span class="small-label">CARD BRIDGE</span><strong id="bridge-health">Đang kiểm tra…</strong></div><span id="bridge-dot" class="status-dot pending"></span></div>
+      <div class="service-item"><span class="service-icon" aria-hidden="true">▣</span><div><span class="small-label">THẺ ORACLE</span><strong id="card-health">Chưa kết nối</strong></div><span id="card-dot" class="status-dot pending"></span></div>
+    </section>
+    <div id="notice" class="notice" role="status" hidden></div>
+
+    <div class="dashboard">
+      <section class="panel card-panel" aria-labelledby="card-title">
+        <div class="panel-heading"><h2 id="card-title">Thẻ thông minh</h2><span id="connection-badge" class="badge neutral">Chưa kết nối</span></div>
+        <div class="card-stage">
+          <div class="smart-card" id="smart-card">
+            <div class="card-top"><span class="card-brand">ReleasePass<span>↗</span></span><span class="card-type">APPROVER<br>JAVA CARD</span></div>
+            <div class="card-middle"><div class="chip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="contact-symbol" aria-hidden="true">)))</span></div>
+            <div class="card-bottom"><span class="card-owner-label">NGƯỜI SỞ HỮU</span><strong id="card-owner">Chờ đọc thẻ</strong><div class="card-number"><span id="card-short-id">•••• &nbsp; •••• &nbsp; •••• &nbsp; ••••</span><span class="card-led" id="card-led"></span></div></div>
+          </div>
+          <div class="reader-base"><div class="reader-slot"></div><span class="reader-light" id="reader-light"></span><span>PC/SC VIRTUAL READER</span></div>
+        </div>
+        <div class="card-caption"><span class="caption-dot"></span><p>Thẻ đang được mô phỏng bởi <strong>Oracle Java Card Simulator</strong>.<br>Thông tin hiển thị được đọc từ applet qua APDU.</p></div>
+      </section>
+
+      <section class="panel controls-panel" aria-labelledby="controls-title">
+        <div class="panel-heading"><h2 id="controls-title">Thao tác với thẻ</h2><span class="small-label">PC/SC</span></div>
+        <div class="step-heading"><span class="step-number">01</span><div><h3>Kết nối đầu đọc</h3><p>Chọn thiết bị chứa thẻ ReleasePass.</p></div></div>
+        <label for="reader">Đầu đọc khả dụng</label>
+        <div class="reader-select"><select id="reader" disabled><option value="">Đăng nhập để tìm đầu đọc</option></select><button id="scan-readers" class="icon-button" type="button" aria-label="Quét lại đầu đọc" title="Quét lại đầu đọc" disabled>↻</button></div>
+        <button id="connect-button" class="button primary full" type="button" disabled>Kết nối thẻ <span aria-hidden="true">→</span></button>
+        <div class="step-divider"></div>
+        <div class="step-heading"><span class="step-number">02</span><div><h3>Xác thực danh tính</h3><p id="pin-description">Kết nối thẻ để nhập mã PIN.</p></div></div>
+        <form id="pin-form">
+          <div class="label-row"><label for="pin">Mã PIN trên thẻ</label><button id="demo-pin" class="text-button" type="button" hidden>Điền PIN demo</button></div>
+          <div class="pin-input"><input id="pin" name="pin" type="password" inputmode="numeric" pattern="[0-9]{6,12}" minlength="6" maxlength="12" autocomplete="off" placeholder="Nhập 6–12 chữ số" required disabled><button id="show-pin" class="text-button" type="button" aria-label="Hiện mã PIN" disabled>Hiện</button></div>
+          <div class="retries-row"><span>Số lần thử còn lại</span><span id="retries" class="retries">— / 3</span></div>
+          <button id="verify-button" class="button dark full" type="submit" disabled>Xác thực PIN <span aria-hidden="true">↗</span></button>
+        </form>
+        <p class="pin-note">Nhập sai PIN sẽ giảm lượt thử trên thẻ. Hết lượt thử, thẻ sẽ bị khóa.</p>
+        <div id="verified-panel" class="verified-panel" hidden><span aria-hidden="true">✓</span><div><strong>Danh tính đã được xác thực</strong><p id="session-time">Chữ ký ECDSA đã được backend kiểm tra.</p></div></div>
+      </section>
+
+      <section class="panel information-panel" aria-labelledby="information-title">
+        <div class="panel-heading"><h2 id="information-title">Thông tin thẻ</h2><button id="refresh-card" class="text-button" type="button" disabled>↻ Đọc lại</button></div>
+        <dl class="info-list">
+          <div><dt>Chủ thẻ</dt><dd id="info-owner">—</dd></div>
+          <div><dt>Mã thẻ</dt><dd id="info-card-id" class="mono">—</dd></div>
+          <div><dt>Mã người dùng</dt><dd id="info-user-id" class="mono">—</dd></div>
+          <div><dt>Trạng thái cấp thẻ</dt><dd id="info-registry">—</dd></div>
+          <div><dt>Phiên bản khóa</dt><dd id="info-key">—</dd></div>
+          <div><dt>Hạn sử dụng khóa</dt><dd id="info-key-expiry">—</dd></div>
+          <div><dt>Hạn đổi PIN</dt><dd id="info-pin-expiry">—</dd></div>
+          <div><dt>Giao thức applet</dt><dd id="info-protocol">—</dd></div>
+          <div><dt>Dấu vân tay khóa công khai</dt><dd id="info-fingerprint" class="mono fingerprint">—</dd></div>
+        </dl>
+        <div class="scope-note"><span aria-hidden="true">i</span><p>API phase 3–6 hỗ trợ hồ sơ mã hóa, đổi PIN, ký duyệt, cài APK và rollback. <a href="/docs" target="_blank" rel="noopener">Mở API backend ↗</a></p></div>
+      </section>
+
+      <section class="panel activity-panel" aria-labelledby="activity-title">
+        <div class="panel-heading"><h2 id="activity-title">Nhật ký thao tác</h2><span class="live-label"><span class="status-dot"></span> PHIÊN HIỆN TẠI</span></div>
+        <ol id="activity" class="activity-list" aria-live="polite"><li class="empty-activity">Kết nối thẻ để bắt đầu phiên làm việc.</li></ol>
+        <div class="activity-footer">PIN và token được ẩn khỏi nhật ký.</div>
+      </section>
+    </div>
+    <section class="panel information-panel protected-data" aria-labelledby="protected-title">
+      <div class="panel-heading"><h2 id="protected-title">Dữ liệu được bảo vệ trên thẻ</h2><button id="read-protected" class="text-button" type="button" disabled>Đọc hồ sơ &amp; biên nhận</button></div>
+      <p class="protected-intro">Xác thực PIN để đọc hồ sơ đã giải mã và các quyết định đã ký.</p>
+      <dl id="profile-values" class="info-list"></dl>
+      <div id="receipt-values" class="receipt-values"><p>Biên nhận sẽ hiển thị sau khi đọc thẻ.</p></div>
+    </section>
+    <footer class="page-footer"><span>ReleasePass / Card Experience</span><span>ECDSA P-256 <span>·</span> SHA-256 <span>·</span> Oracle 26.0</span></footer>
+  </main>
+
+  <dialog id="login-dialog" aria-labelledby="login-title">
+    <form id="login-form">
+      <div class="dialog-header"><div><div class="eyebrow">PHIÊN LÀM VIỆC CỤC BỘ</div><h2 id="login-title">Đăng nhập ReleasePass</h2></div><button id="close-login" class="icon-button" type="button" aria-label="Đóng đăng nhập">×</button></div>
+      <p>Dùng tài khoản và mã ghép nối bridge của môi trường dev.</p>
+      <label for="username">Tài khoản</label><input id="username" name="username" value="approver" autocomplete="username" required maxlength="80">
+      <label for="password">Mật khẩu tài khoản</label><input id="password" name="password" type="password" autocomplete="current-password" required maxlength="256">
+      <label for="pairing">Mã ghép nối bridge</label><input id="pairing" name="pairing" type="password" autocomplete="off" required>
+      <p class="dialog-help">Có thể mở demo đã đăng nhập bằng lệnh<br><code>.\.venv\Scripts\python.exe scripts/open_demo.py</code></p>
+      <p id="login-error" class="login-error" role="alert"></p>
+      <button id="login-submit" class="button primary full" type="submit">Đăng nhập và tìm thẻ <span aria-hidden="true">→</span></button>
+    </form>
+  </dialog>
+</body>
+</html>

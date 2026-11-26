@@ -1,0 +1,42 @@
+<JavaCardProject name="StudentRecord" version="2">
+<USER location="src/">
+<PKG name="lab.studentrecord" aid="F0 4C 41 42 05" major="1" minor="0">
+<APPLET aid="F0 4C 41 42 05 01" instanceaid="" parameter="" authority="00" privileges="--------" index="0" name="StudentRecordApplet"/>
+</PKG>
+</USER>
+<BuildPropertyConfig>
+<JCKit_Option>
+<OutType>EXP JCA CAP</OutType>
+<_SupportInt>0</_SupportInt>
+<_verbos>0</_verbos>
+<_nowarn>0</_nowarn>
+<_debug>1</_debug>
+<_nobanner>0</_nobanner>
+<_noverify>0</_noverify>
+<_mask>0</_mask>
+<_Adddition/>
+<ExportPaths>
+<path>D:/JavaCard/tools/JCIDE/SDK/Tools/ChipPack/JAVACOS/lib/java_card_kit/305u3/export_files/api_export_files</path>
+</ExportPaths>
+</JCKit_Option>
+<JavaCompilerOption>
+<_Source>1.5</_Source>
+<_Target>1.5</_Target>
+<_Encoding>UTF-8</_Encoding>
+<_GenAllDegugInfo>1</_GenAllDegugInfo>
+<_GenNoWarnings>0</_GenNoWarnings>
+<_OutputAboutCompilerDoing>0</_OutputAboutCompilerDoing>
+<_OutputWhereDeprecatedApisAre>1</_OutputWhereDeprecatedApisAre>
+<_Adddition>-sourcepath "D:/JavaCard/labs/bai5-chuoi-thong-tin/src"</_Adddition>
+<directives/>
+</JavaCompilerOption>
+<Buildpaths>
+<ClasspathEntry>
+<CPE_LIBRARY path="../../tools/JCIDE/SDK/Tools/ChipPack/JAVACOS/lib/java_card_kit/305u3/lib/api_classic.jar" attach_path="../../tools/JCIDE/SDK/Tools/ChipPack/JAVACOS/lib/java_card_kit/305u3/lib/api_classic.jar" export_files=".jcide/unzip/bf70dc204fd444fc042a1b0437c61428"/>
+</ClasspathEntry>
+<ConvertorBinDirPath>D:/JavaCard/labs/bai5-chuoi-thong-tin/bin/Debug</ConvertorBinDirPath>
+</Buildpaths>
+<ConverterInfo ConverterKid="FTSAFE" ConverterName="ft305_for_classic"/>
+</BuildPropertyConfig>
+<solution_relate_to_project/>
+</JavaCardProject>

@@ -1,0 +1,5 @@
+<classpath>
+    <classpathentry kind="output" path=".jcide/jdt/bin/Debug" />
+    <classpathentry kind="lib" path="D:/JavaCard/tools/JCIDE/SDK/Tools/ChipPack/JAVACOS/lib/java_card_kit/305u3/lib/api_classic.jar" sourcepath="D:/JavaCard/tools/JCIDE/SDK/Tools/ChipPack/JAVACOS/lib/java_card_kit/305u3/lib/api_classic.jar" />
+    <classpathentry kind="src" path="src" />
+</classpath>
