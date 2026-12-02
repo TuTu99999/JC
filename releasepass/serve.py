@@ -8,6 +8,9 @@ import threading
 if __name__=='__main__':
     parser=argparse.ArgumentParser();parser.add_argument('service',choices=['backend','bridge']);parser.add_argument('--port',type=int)
     args=parser.parse_args()
+    migration = Path(__file__).resolve().parents[1] / 'management-web-ReleasePass/.runtime/cutover.json'
+    if migration.exists():
+        raise SystemExit('ReleasePass has migrated. Run: python -m releasepass.dev')
     data=Path(os.environ.get('RELEASEPASS_DATA','data'));data.mkdir(parents=True,exist_ok=True)
     from .maintenance import require_available, internal_resume
     require_available(data)

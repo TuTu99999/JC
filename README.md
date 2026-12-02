@@ -1,4 +1,37 @@
-# ReleasePass — bản lab phase 0–7
+# ReleasePass — Java Card V3 và web tích hợp
+
+## Bộ web/backend đang dùng
+
+Bản tích hợp hiện tại có React web, FastAPI/PostgreSQL mã hóa, bridge Windows PC/SC nối thẻ Oracle gốc, màn hình APDU che PIN và menu theo role. Source web/BE nằm trong Git submodule `management-web-ReleasePass`, trỏ tới bản tích hợp trong fork của tài khoản `TuTu99999`; repo gốc của nhóm web được giữ riêng làm upstream.
+
+Clone đủ cả applet/core và web/backend:
+
+```powershell
+git clone --recurse-submodules https://github.com/TuTu99999/JC.git
+```
+
+Nếu đã clone repo JC:
+
+```powershell
+git submodule update --init --recursive
+```
+
+Trên máy demo đã cấu hình bộ đồng bộ:
+
+```powershell
+Set-Location -LiteralPath 'D:\JavaCard'
+& '.\.venv\Scripts\python.exe' -B -E -m releasepass.dev
+```
+
+- Web: http://127.0.0.1:5173; backend 8001; bridge 8766.
+- Log APDU: http://127.0.0.1:8766/apdu-monitor, dành cho Admin, chỉ quan sát các trao đổi thật đi qua bridge và che PIN trước khi ghi buffer.
+- [Cấu hình và dữ liệu sau đồng bộ](management-web-ReleasePass/docs/ORIGINAL_SYNC.md).
+- [Demo log APDU và phân quyền](management-web-ReleasePass/docs/APDU_MONITOR.md).
+- Kiểm tra bản tích hợp: backend 55 test, web 69 test và 40 E2E qua; thẻ gốc được kiểm tra qua PC/SC, giữ khóa v8 và số dư trước/sau restart.
+
+Repo không chứa `.env`, token, khóa vận hành, database, bản backup hay ảnh NVM. Máy mới cần thiết lập dependency và secret riêng theo tài liệu; Git submodule chỉ mang source, không mang dữ liệu thẻ của máy demo. APK Android demo cũ và hướng dẫn phase 0–7 bên dưới dùng API cũ; bộ web/backend hiện tại bàn giao thao tác thẻ cho client trong submodule.
+
+## Bản lab trước khi đồng bộ
 
 Applet Java Card, backend, bridge Windows PC/SC, runner cài Android Emulator, web demo và APK Android demo native. Web/app sản phẩm do nhóm khác xây dựng. Demo phát hành ở http://127.0.0.1:8000/demo/lab.html, mở bằng launcher bên dưới để có phiên lab.
 

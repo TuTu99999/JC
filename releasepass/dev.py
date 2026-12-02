@@ -13,6 +13,12 @@ from .postgres_runtime import ensure_configured
 
 
 def main():
+    migrated = ROOT / 'management-web-ReleasePass/.runtime/cutover.json'
+    if migrated.exists():
+        subprocess.run(['powershell.exe', '-NoProfile', '-ExecutionPolicy', 'Bypass', '-File',
+                        str(ROOT / 'management-web-ReleasePass/scripts/start-oracle-demo.ps1')],
+                       cwd=ROOT / 'management-web-ReleasePass', check=True)
+        return
     from .maintenance import require_available
     require_available(ROOT / 'data')
     ensure_configured(ROOT / 'data')

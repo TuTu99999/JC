@@ -204,3 +204,22 @@ Nghiệm thu native giữ nguyên PIN/hồ sơ:
 ```
 
 Lệnh nghiệm thu có cài fixture v1/v2, rollback và ký hủy, nên tiêu thụ 4 lượt và tạo lịch sử thật. Báo cáo local: `build/reports/card-v3-upgrade.json`, `phase36-live.json`, `v3-integration.xml`, `v3-integration-postgres.xml`, `v3-backup-postgres.xml`. Xem [tóm tắt nghiệm thu bàn giao](validation/V3_VALIDATION.md).
+
+## 11 Bộ nhớ bền và kiểm tra kết nối lại
+
+Java Card mặc định tạo object/array thường trong bộ nhớ persistent. Trên thẻ vật lý đây là bộ nhớ không mất dữ liệu khi mất điện (EEPROM/Flash tùy phần cứng); trên Oracle Simulator là bộ nhớ được lưu trong `D:\JavaCard\data\oracle-card\card.nvm`. Không cần API ghi EEPROM riêng cho từng mảng `new byte[]`. Đây là mô phỏng NVM, không phải chip EEPROM vật lý trên laptop. Xem [quy định của Oracle về persistent và transient memory](https://docs.oracle.com/en/java/javacard/3.1/jc_api_srvc/api_classic/javacard/framework/JCSystem.html).
+
+| Dữ liệu | Nơi lưu | Khi ngắt kết nối/reset |
+| --- | --- | --- |
+| Hồ sơ, ảnh đã commit, hạn mức, biên nhận | Các bank persistent mã hóa trong `CardRecords` | Giữ nguyên |
+| CardId/owner/keyVersion, khóa ECC, PIN và số lượt thử, counter, trạng thái thu hồi đã nhận | Object/field persistent | Giữ nguyên |
+| Khóa AES dẫn xuất đang dùng, PIN session, nonce/grant tạm, scratch và bản giải mã tạm `state` | Transient RAM, xóa khi deselect/reset | Xóa; cần xác thực PIN lại |
+| Tiến độ upload ảnh chưa commit | Transient RAM; dữ liệu shadow chưa được công bố | Hủy phiên; ảnh cũ đã commit vẫn còn |
+
+`state` trong `CardRecords` chỉ là bản làm việc đã giải mã. Số dư và sequence gốc nằm trong record quota được mã hóa ở `aux0`/`aux1`, không phụ thuộc việc giữ `state` trong RAM. Khi thay dữ liệu, applet ghi bank shadow rồi commit con trỏ/counter/trạng thái cùng transaction; không giữ transaction lớn cho toàn bộ ảnh.
+
+Kiểm tra ngày 27/11/2026: chạy lại 13 test native Oracle, tất cả qua, gồm 10 ca dừng tiến trình trước/sau commit và các ca đổi PIN với đầy receipt/ảnh. Ảnh 32.000 byte được kiểm trên NVM test riêng. Trên thẻ demo thật, `scripts/check_demo_restart.py` đọc trực tiếp qua PCSC/bridge trước và sau khi thay tiến trình Oracle: hồ sơ, public key, 6 receipt, counter 6, số dư 96 và sequence 1 đều khớp; chứng minh sở hữu private key sau restart cũng hợp lệ. Thẻ demo chưa có ảnh, nên bằng chứng lưu ảnh nằm trong các test native riêng. Báo cáo local: `build/reports/eeprom-review-native.xml` và `build/reports/oracle-demo-restart.json`.
+
+Bộ hồi quy logic cũng được chạy lại cùng ngày: 38 test qua, không bỏ qua test nào; tổng lần rà soát này là 51 test qua (38 logic + 13 native). Có một cảnh báo thư viện về Starlette/httpx, không phải lỗi applet. Báo cáo logic: `build/reports/eeprom-review-logic.xml`. Bộ test có kiểm tra giải mã AES/CMAC độc lập với applet và từ chối ciphertext bị sửa.
+
+Để giữ dữ liệu, chạy lại cùng ảnh NVM bằng launcher hiện có; không xóa ảnh hoặc cài lại applet để mô phỏng rút/cắm thẻ. Cài mới/migration là luồng riêng có backup. Các vùng dữ liệu nhạy cảm được mã hóa; mã chương trình applet/CAP không được mã hóa toàn bộ, và simulator không có khả năng chống trích xuất như phần cứng thẻ thật.

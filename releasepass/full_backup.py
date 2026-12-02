@@ -476,6 +476,17 @@ def initialize():
 
 
 def run(*, due=False, reason='manual'):
+    migrated = ROOT / 'management-web-ReleasePass/.runtime/cutover.json'
+    if migrated.exists():
+        repo = migrated.parents[1]
+        arguments = [str(repo / 'backend/.venv/Scripts/python.exe'), '-B', '-E',
+                     str(repo / 'scripts/backup_original_stack.py')]
+        if due: arguments.append('--due')
+        result = subprocess.run(arguments, cwd=repo, capture_output=True, text=True,
+                                creationflags=subprocess.CREATE_NO_WINDOW)
+        if result.returncode:
+            raise RuntimeError('SYNCHRONIZED_BACKUP_FAILED; inspect new backend backup logs')
+        return json.loads(result.stdout.strip().splitlines()[-1])
     settings = json.loads((DATA / 'full-backup.json').read_text())
     configuration = json.loads((DATA / 'database.json').read_text())
     runtime = json.loads(Path(configuration['runtime']).read_text())

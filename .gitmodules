@@ -1,0 +1,4 @@
+[submodule "management-web-ReleasePass"]
+	path = management-web-ReleasePass
+	url = https://github.com/TuTu99999/management-web-ReleasePass.git
+	branch = codex/oracle-pcsc-role-monitor
