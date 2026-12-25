@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:tools="http://schemas.android.com/tools" android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="22dp">
+
+
+        <include layout="@layout/view_quota_status"/>
+
+
+        <LinearLayout android:id="@+id/live_quota_detail_content" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp" android:background="@drawable/bg_surface">
+
+
+            <TextView android:id="@+id/live_quota_value" style="@style/Text.ReleasePass.Section" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="8dp"/>
+            <TextView android:id="@+id/live_quota_detail" style="@style/Text.ReleasePass.Small" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="8dp" android:textIsSelectable="true"/>
+            <TextView android:id="@+id/live_quota_claim_note" style="@style/Text.ReleasePass.Small" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="8dp" android:text="@string/native_claim_status"/>
+
+
+            <com.google.android.material.button.MaterialButton android:id="@+id/live_quota_claim" style="@style/Widget.ReleasePass.Button.Secondary" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/backend_tool_quota_claim"/>
+            <com.google.android.material.button.MaterialButton android:id="@+id/quota_claim_connection" style="@style/Widget.ReleasePass.Button.Secondary" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/title_connection"/>
+<com.google.android.material.button.MaterialButton android:id="@+id/quota_claim_auth" style="@style/Widget.ReleasePass.Button.Secondary" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/approval_bridge_authenticate"/>
+<com.google.android.material.button.MaterialButton android:id="@+id/quota_claim_reconcile" style="@style/Widget.ReleasePass.Button.Secondary" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/native_reconcile"/>
+
+
+        </LinearLayout>
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

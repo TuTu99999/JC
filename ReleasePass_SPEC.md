@@ -1,5 +1,9 @@
 # ReleasePass — Đặc tả chức năng và kế hoạch triển khai
 
+**Cập nhật mô hình khóa cho thẻ cấp mới:** K AES sinh ngẫu nhiên trên thẻ; KEK dẫn xuất chỉ từ PIN + salt bằng PBKDF2-HMAC-SHA256 để bọc K. Bí mật khôi phục độc lập không tham gia KEK. Đổi PIN bọc lại K, không mã hóa lại dữ liệu. Public key lưu trên thẻ và DB; private key giữ trên thẻ; K dạng rõ chỉ ở RAM transient. Thẻ cũ giữ CAP/NVM cũ đến khi có quy trình chuyển đổi riêng. Chi tiết: [CARD_KEY_ENVELOPE.md](docs/CARD_KEY_ENVELOPE.md).
+
+> Từ 06/12/2026, backend/bridge/web áp dụng **Admin, Developer, Approver**. Approver kiêm triển khai; thành viên đọc lịch sử dự án, Admin xem audit toàn hệ thống. Xem [quyền và chức năng](docs/ROLE_SPEC_3.md), [bàn giao web](docs/WEB_ARCHITECTURE_3_ROLES.md), [bàn giao app](docs/APP_ARCHITECTURE_3_ROLES.md). Android chỉ có tài liệu để nhóm app thực hiện; các phase/API lịch sử bên dưới không thay thế đặc tả quyền mới.
+
 Phiên bản 1.9 · Ngày 08/11/2026 · Phase 0–6 đã có code và kiểm chứng luồng Oracle/PCSC → backend/bridge → runner → Android Emulator. Phase 7 đã có web demo, APK Android native, E2E với dịch vụ thật và tài liệu bàn giao. Bổ sung hạn khóa/tự rollover theo KEY_LIFECYCLE.md và chu kỳ đổi PIN mặc định 180 ngày theo PIN_POLICY.md. Android kết nối Oracle qua bridge trên laptop và ADB reverse, xem ANDROID_DEMO.md. Nghiệm thu web/app sản phẩm tiếp tục do nhóm giao diện thực hiện. Bằng chứng ở PHASE_STATUS.md và PHASE7.md.
 
 **Trạng thái triển khai** được ghi trong [PHASE_STATUS.md](docs/PHASE_STATUS.md). Hợp đồng phase 3–6 nằm trong [PHASE34.md](docs/PHASE34.md) và [PHASE56.md](docs/PHASE56.md). Hợp đồng identity nằm trong [APDU_V1.md](docs/APDU_V1.md) và [INTEGRATION.md](docs/INTEGRATION.md). Hướng dẫn môi trường Oracle nằm trong [ORACLE_SETUP.md](ORACLE_SETUP.md).
@@ -99,21 +103,21 @@ Tài liệu đầu đọc Oracle mô tả driver PC/SC trên Windows và cách l
 
 ## 3. Vai trò và phân quyền
 
-Vai trò gắn với từng dự án, không chỉ là một cờ toàn hệ thống.
+Admin là quyền toàn hệ thống `is_admin`. Developer và Approver là membership của từng dự án; cùng tài khoản có thể có quyền khác nhau ở các dự án.
 
 | Vai trò | Chức năng được phép |
 |---|---|
 | Administrator | Quản lý người dùng, dự án, thành viên, cấp/thu hồi thẻ, cấu hình emulator và chu kỳ thay khóa; hủy khẩn cấp với lý do. Applet tự sinh/thay khóa, Admin không nhập khóa |
 | Developer / Requester | Tải APK, tạo/sửa bản nháp, gửi yêu cầu, rút yêu cầu chưa được duyệt; tạo yêu cầu rollback |
-| Approver | Xem yêu cầu được phân công; dùng thẻ của chính mình để duyệt, từ chối, hủy lượt duyệt chưa sử dụng |
-| Release Operator | Triển khai hoặc rollback khi đã có lượt duyệt hợp lệ, xem kết quả |
-| Auditor | Đọc lịch sử, tra cứu, xuất báo cáo; không thay đổi dữ liệu |
+| Approver | Xem yêu cầu được phân công; dùng thẻ/PIN duyệt, từ chối, hủy duyệt; nhận hạn mức; chuẩn bị/chạy triển khai và rollback đã được duyệt; xem bằng chứng |
+
+Không còn Operator/Auditor trong mô hình đích. Thành viên đọc lịch sử/CSV của dự án mình tham gia; Admin đọc audit toàn hệ thống. Requester không tự ký duyệt, kể cả có nhiều role. Khi chuyển dữ liệu, Admin quyết định việc cấp Approver cho tài khoản cũ, không tự nâng quyền toàn bộ Operator/Auditor.
 
 Quy tắc:
 
 - Đăng nhập tài khoản và xác thực PIN là hai lớp khác nhau. Một mình đăng nhập tài khoản không đủ để ký duyệt.
 - `cardId`, `userId`, `keyVersion` phải khớp registry backend; hồ sơ hiển thị trên thẻ không tạo ra quyền hệ thống.
-- Administrator không được bỏ qua chữ ký để phát hành. Vai trò quản trị không mặc nhiên có quyền Approver hoặc Operator.
+- Administrator không được bỏ qua chữ ký để phát hành. Vai trò quản trị không mặc nhiên có Developer/Approver. Approver triển khai phải có quyền đúng dự án, approval/group còn hiệu lực và chạy bằng đúng người đã prepare.
 - Kiểm tra quyền ở API khi tạo challenge, nhận chữ ký và bắt đầu triển khai. Nếu người duyệt bị mất quyền trước khi cài thì lượt duyệt không còn dùng được.
 - Bản đầu: một thẻ ACTIVE cho mỗi người dùng. Cấp lại làm thẻ cũ và các lượt duyệt chưa dùng của khóa cũ mất hiệu lực.
 
@@ -687,3 +691,11 @@ Thứ tự phụ thuộc: 0 → 1 → 2 → 3 → 4 → 5 → 6 → 7. Sau phase
 | Kiểm thử / tích hợp | Test vector liên nền tảng, APK v1/v2, ma trận nghiệm thu, môi trường dựng lại được và demo |
 
 Ưu tiên không cắt khỏi bản đầu: PIN/retry, mã hóa và đổi PIN nhất quán, khóa ký trên thẻ, Extended APDU, xác minh chữ ký/hash thực tế, quyền một lần, thu hồi/hủy, rollback duyệt riêng và audit. Có thể để sau: nhiều cấp duyệt, nhiều thiết bị mỗi approval, thẻ vật lý, deploy website thật, split APK/AAB, archive thẻ và audit WORM.
+
+## Khôi phục PIN quản trị (bổ sung 14/12/2026)
+
+Thẻ tạo từ applet có khôi phục PIN bổ sung capsule mã hóa cặp khóa dữ liệu, được bảo vệ bằng khóa riêng dẫn xuất từ bí mật nội bộ của từng thẻ. Admin có thể đặt lại PIN mới đúng 6 số trên cùng thẻ khi quên hoặc nhập sai bị khóa, sau khi backend cấp vé có chữ ký authority cho đúng CardId/chủ thẻ/phiên bản khóa/generation/nonce/commitment HMAC. PIN mới chỉ nhập tại bridge cục bộ, không gửi backend.
+
+Applet kiểm vé, giải bọc khóa trong thẻ và mã hóa lại các bản ghi bằng khóa dẫn xuất từ PIN mới; cập nhật PIN, bộ đếm generation và bank dữ liệu trong cùng transaction, mở lại 3 lượt thử. CardId, khóa ECDSA, counter, hạn mức, hồ sơ, ảnh và biên nhận giữ nguyên. Backend kiểm bằng chứng ECDSA hoàn tất, kết thúc các phiên thẻ và vô hiệu hóa lượt duyệt/challenge chưa sử dụng. Không đọc hoặc trả PIN cũ cho Admin.
+
+Khả năng được nhận diện bằng byte 11 của APDU capabilities bằng 1. Các ảnh thẻ cũ chưa có capsule không tự hỗ trợ tính năng này và không được ghi đè CAP/NVM; tạo thẻ mới từ bản applet có recovery. Xem hướng dẫn tại `management-web-ReleasePass/docs/PIN_RECOVERY.md`.

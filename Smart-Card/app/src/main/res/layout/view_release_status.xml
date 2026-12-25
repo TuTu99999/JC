@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" >
+        <TextView android:id="@+id/release_project_context" style="@style/Text.ReleasePass.Small" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="12dp" android:visibility="gone" />
+        <TextView android:id="@+id/release_error" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Text.ReleasePass.Small" android:textColor="@color/rp_red" android:accessibilityLiveRegion="polite" android:visibility="gone" android:paddingBottom="8dp"/>
+        <com.google.android.material.progressindicator.LinearProgressIndicator android:id="@+id/release_loading" android:layout_width="match_parent" android:layout_height="wrap_content" android:indeterminate="true"/>
+        <com.google.android.material.button.MaterialButton android:id="@+id/release_retry" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="end" style="@style/Widget.ReleasePass.Button.Text" android:text="@string/live_reload"/>
+        <TextView android:id="@+id/release_write_phase" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Text.ReleasePass.Small" android:layout_marginVertical="8dp" android:visibility="gone" android:accessibilityLiveRegion="polite" />
+        <TextView android:id="@+id/release_draft_checkpoint" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Text.ReleasePass.Small" android:visibility="gone" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/release_open_saved" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Widget.ReleasePass.Button.Secondary" android:text="@string/dev_open_saved" android:visibility="gone" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/release_recovery" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Widget.ReleasePass.Button.Secondary" android:text="@string/account_recovery_title" android:visibility="gone" />
+    </LinearLayout>

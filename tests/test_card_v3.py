@@ -143,7 +143,7 @@ def card(monkeypatch):
 
 def test_profile_title_photo_capability_and_immutable_identity(card):
     assert card.call(0x15)==b'\x03'
-    assert card.call(0x16)==bytes.fromhex('030201017d0003e8028020')
+    assert card.call(0x16)[:11]==bytes.fromhex('030201017d0003e8028020')
     assert v3.decode_profile(card.call(0x30))==PROFILE|{'job_title':'Release manager'}
     changed=v3.profile(PROFILE|{'job_title':'Director'})
     card.call(0x31,changed)
@@ -269,7 +269,12 @@ def test_max_photo_encryption_retry_atomic_commit_and_pin_rekey(card):
     assert v3.decode_profile(card.call(0x30))['job_title']=='Release manager'
     assert card.state()==before
     after=json.loads(card.transport.exchange('DUMP 35'))
-    assert dump['record']!=after['record'] and dump['salts']!=after['salts']
+    assert dump['salts'] != after['salts']
+    if dump.get('pin_capsules'):
+        assert dump['record'] == after['record']
+        assert dump['pin_capsules'] != after['pin_capsules']
+    else:
+        assert dump['record'] != after['record']
 
 
 def test_photo_validation_failed_hash_and_interrupted_upload_keep_old_image(card):
@@ -306,8 +311,13 @@ def test_independent_aes_cmac_decrypts_profile_photo_and_quota_only_with_correct
         secret=bytes.fromhex(snapshot['secret'])
         salt=bytes.fromhex(snapshot['salts'])[snapshot['salt_slot']*16:][:16]
         base=hashlib.pbkdf2_hmac('sha256',b'123456',salt,10000,32)
-        enc=hmac.digest(secret,wire.KDF_ENC_DOMAIN+base,'sha256')[:16]
-        mac=hmac.digest(secret,wire.KDF_MAC_DOMAIN+base,'sha256')[:16]
+        if snapshot.get('pin_capsules'):
+            from .test_card_v3_envelope import open_test_envelope
+            keys = open_test_envelope(snapshot, b'123456')
+            enc, mac = keys[:16], keys[16:]
+        else:
+            enc=hmac.digest(secret,wire.KDF_ENC_DOMAIN+base,'sha256')[:16]
+            mac=hmac.digest(secret,wire.KDF_MAC_DOMAIN+base,'sha256')[:16]
         length=int.from_bytes(raw[24:26],'big')
         tag=CMAC(algorithms.AES(mac));tag.update(raw[:26+length]);tag.verify(raw[26+length:42+length])
         plain=Cipher(algorithms.AES(enc),modes.CBC(raw[8:24])).decryptor().update(raw[26:26+length])

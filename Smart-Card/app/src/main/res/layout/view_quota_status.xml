@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:tools="http://schemas.android.com/tools" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+
+
+    <com.google.android.material.progressindicator.LinearProgressIndicator android:id="@+id/live_quota_loading" android:layout_width="match_parent" android:layout_height="wrap_content" android:indeterminate="true"/>
+
+
+    <TextView android:id="@+id/live_quota_error" style="@style/Text.ReleasePass.Small" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="8dp" android:textColor="@color/rp_red" android:visibility="gone" android:accessibilityLiveRegion="polite"/>
+    <com.google.android.material.button.MaterialButton android:id="@+id/quota_help" style="@style/Widget.ReleasePass.Button.Text" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/modal_help"/>
+<com.google.android.material.button.MaterialButton android:id="@+id/live_quota_refresh" style="@style/Widget.ReleasePass.Button.Secondary" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/live_reload"/>
+
+
+</LinearLayout>

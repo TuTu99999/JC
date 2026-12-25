@@ -21,6 +21,7 @@ def inspect_apk(path):
         result = subprocess.run(
             [str(java), '-cp', str(jar), str(Path(__file__).with_name('InspectApk.java')), str(path)],
             capture_output=True, text=True, timeout=60,
+            creationflags=subprocess.CREATE_NO_WINDOW if os.name == 'nt' else 0,
         )
         if result.returncode:
             raise ValueError('APK_INVALID')

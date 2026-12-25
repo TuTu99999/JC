@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="22dp">
+        <include layout="@layout/view_account_status" />
+        <TextView style="@style/Text.ReleasePass.Small" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="16dp" android:text="@string/profile_admin_required" />
+        <TextView android:id="@+id/account_profile_metadata" style="@style/Text.ReleasePass.Small" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="16dp" />
+        <LinearLayout android:id="@+id/account_profile_fields" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/account_profile_save" style="@style/Widget.ReleasePass.Button.Primary" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/account_save_profile" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/account_profile_photo" style="@style/Widget.ReleasePass.Button.Secondary" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/account_photo_title" />
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

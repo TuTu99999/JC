@@ -1,0 +1,30 @@
+<resources>
+    <string name="backend_bridge_pending">Backend đã hỗ trợ Approver. Dịch vụ triển khai JC cần cập nhật hợp đồng trước khi app có thể gửi lệnh chạy. Lượt đã chuẩn bị vẫn được giữ để theo dõi.</string>
+    <string name="backend_self_deploy">Bạn không thể chuẩn bị hoặc chạy triển khai cho yêu cầu do chính mình tạo.</string>
+    <string name="backend_preparer_mismatch">Chỉ người đã chuẩn bị lượt triển khai này được chạy.</string>
+    <string name="backend_password_title">Đổi mật khẩu</string>
+    <string name="backend_password_description">Mật khẩu mới cần ít nhất 10 ký tự và khác mật khẩu hiện tại. Sau khi đổi thành công, các phiên đăng nhập khác sẽ bị đăng xuất; phiên này vẫn được giữ.</string>
+    <string name="backend_password_current">Mật khẩu hiện tại</string>
+    <string name="backend_password_new">Mật khẩu mới</string>
+    <string name="backend_password_confirmation">Xác nhận mật khẩu mới</string>
+    <string name="backend_password_success">Đã đổi mật khẩu. Các phiên đăng nhập khác đã được kết thúc.</string>
+    <string name="backend_password_unknown">Chưa xác định được kết quả đổi mật khẩu. Ứng dụng không tự gửi lại. Bạn có thể đăng xuất và đăng nhập lại để kiểm tra mật khẩu.</string>
+    <string name="backend_password_invalid">Mật khẩu hiện tại chưa đúng.</string>
+    <string name="backend_password_format">Nhập mật khẩu hiện tại và mật khẩu mới từ 10 đến 1024 ký tự, khác mật khẩu cũ.</string>
+    <string name="backend_password_mismatch">Mật khẩu xác nhận không khớp.</string>
+    <string name="backend_summary_loading">Đang cập nhật công việc…</string>
+    <string name="backend_summary_error">Chưa tải được số liệu công việc. %1$s</string>
+    <string name="backend_summary_pending">Chờ bạn duyệt: %1$d</string>
+    <string name="backend_summary_own">Yêu cầu của bạn: %1$d</string>
+    <string name="backend_summary_status">%1$s: %2$d</string>
+    <string name="backend_summary_jobs">Triển khai đang chạy: %1$d · Chưa rõ kết quả: %2$d</string>
+    <string name="backend_summary_warnings">Cảnh báo khóa ký: %1$d · PIN: %2$d</string>
+    <string name="backend_include_archived">Hiện cả APK đã lưu trữ</string>
+    <string name="backend_archive">Lưu trữ APK</string>
+    <string name="backend_restore">Khôi phục APK</string>
+    <string name="backend_archived">Đã lưu trữ</string>
+    <string name="backend_archive_confirm">%1$s · %2$s\nMã APK: %3$s\nBản ghi: %4$d\n\nNhập lý do cho thao tác này. Lưu trữ giữ nguyên lịch sử và không xóa tệp APK.</string>
+    <string name="backend_archive_retry">Kiểm tra và tiếp tục đúng thao tác lưu trữ/khôi phục đang chờ với APK %1$s, bản ghi %2$d. Ứng dụng dùng lại mã thao tác và nội dung đã xác nhận.</string>
+    <string name="backend_artifact_in_use">APK đang được dùng trong yêu cầu chưa hoàn tất nên chưa thể lưu trữ.</string>
+    <string name="backend_artifact_archived">APK đã được lưu trữ. Khôi phục APK trước khi tạo yêu cầu mới.</string>
+</resources>

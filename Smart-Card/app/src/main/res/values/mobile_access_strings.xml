@@ -1,0 +1,8 @@
+<resources>
+    <string name="mobile_admin_login_web">Tài khoản Admin sử dụng trang quản trị web.</string>
+    <string name="mobile_login_role_required">Tài khoản cần có vai trò Developer hoặc Approver để sử dụng app.</string>
+    <string name="mobile_access_title">Tài khoản chưa có quyền dùng ứng dụng</string>
+    <string name="mobile_access_body">ReleasePass trên Android dành cho Developer và Approver.\n\nNếu bạn là Admin, hãy sử dụng trang quản trị web. Để làm việc trên Android, tài khoản cần được cấp vai trò Developer hoặc Approver trong một dự án.</string>
+    <string name="mobile_access_refresh">Kiểm tra lại quyền</string>
+    <string name="mobile_admin_recovery">Thao tác quản trị này cần được kiểm tra trên web. Bằng chứng đang chờ vẫn được giữ lại; ứng dụng không gửi lại thao tác.</string>
+</resources>

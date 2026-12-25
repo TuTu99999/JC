@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dev_step">Bước %1$d/3 · %2$s</string>
+    <string name="dev_artifact_step">APK và phiên bản</string>
+    <string name="dev_target_step">Thiết bị và người duyệt</string>
+    <string name="dev_review_step">Kiểm tra yêu cầu</string>
+    <string name="dev_review_body">Dự án: %1$s\nAPK: %2$s\nPhiên bản: %3$s\nMôi trường: %4$s\nThiết bị: %5$s\nNgười duyệt: %6$s\nLý do: %7$s</string>
+    <string name="dev_review_note">Lưu nháp để tiếp tục chỉnh sửa, hoặc gửi duyệt để chuyển yêu cầu cho những người đã chọn.</string>
+    <string name="dev_saved_draft">Bản nháp trên máy chủ: %1$s · revision %2$d</string>
+    <string name="dev_open_saved">Xem yêu cầu đã lưu</string>
+    <string name="dev_retry_title">Tiếp tục thao tác đang chờ?</string>
+    <string name="dev_retry_body">App sẽ dùng lại cùng nội dung và mã thao tác. Nếu máy chủ đã xử lý, kết quả cũ sẽ được trả về.\n\n%1$s</string>
+    <string name="dev_send_title">Gửi yêu cầu duyệt?</string>
+    <string name="dev_send_note">Yêu cầu sẽ được lưu nháp trước, sau đó gửi duyệt. Nếu bước gửi lỗi, bản nháp vẫn được giữ.</string>
+    <string name="dev_saving">Đang lưu bản nháp…</string>
+    <string name="dev_sending">Đang gửi yêu cầu duyệt…</string>
+    <string name="dev_checking">Đang kiểm tra dữ liệu…</string>
+    <string name="dev_reading_file">Đang đọc tệp APK…</string>
+    <string name="dev_uploading">Đang gửi APK…</string>
+    <string name="dev_analyzing">Đã gửi dữ liệu · Đang chờ máy chủ kiểm tra APK…</string>
+    <string name="dev_pending_saved">Yêu cầu đã lưu; kết quả bước gửi chưa rõ. Kiểm tra cùng yêu cầu hoặc tiếp tục đúng thao tác đang chờ.</string>
+    <string name="dev_retry_request">Yêu cầu: %1$s · revision %3$s\nThao tác: %2$s</string>
+    <string name="dev_retry_apk">APK SHA-256: %1$s</string>
+    <string name="dev_upload_progress">Đã gửi %1$d%% · %2$d / %3$d B</string>
+    <string name="dev_upload_existing">APK này đã có trong kho. Bạn có thể tạo yêu cầu từ bản hiện có.</string>
+    <string name="dev_upload_registered">Máy chủ đã ghi nhận APK.</string>
+    <string name="dev_upload_result">%1$s\n%2$s · %3$s (%4$s)\nDung lượng: %5$d B</string>
+    <string name="dev_leave_title">Rời màn hình?</string>
+    <string name="dev_leave_draft">Các thay đổi chưa lưu sẽ không được giữ khi đóng màn hình.</string>
+    <string name="dev_leave_pending">Thao tác có thể đã được máy chủ xử lý. Kiểm tra yêu cầu, kho APK hoặc Khôi phục thao tác trước khi gửi lại.</string>
+    <string name="dev_leave">Rời màn hình</string>
+    <string name="dev_action_summary">Yêu cầu: %1$s · revision %2$d\nAPK: %3$s\nThiết bị: %4$s\nNgười duyệt: %5$s</string>
+    <string name="dev_withdraw_note">Yêu cầu sẽ được rút; vòng duyệt hiện tại không còn được sử dụng.</string>
+    <string name="dev_resubmit_note">Một vòng duyệt mới sẽ được tạo theo dữ liệu và chính sách hiện hành.</string>
+    <string name="dev_rollback_context">Thiết bị: %1$s\nMôi trường: %2$s\nBản đang cài: %3$s\nBản quay lại: %4$s\nNgười duyệt: %5$s\nLý do: %6$s</string>
+    <string name="dev_rollback_note">Yêu cầu quay lại được lưu nháp, sau đó cần gửi duyệt và ký riêng trước khi triển khai.</string>
+    <string name="dev_rollback_baseline_changed">Bản đang cài đã thay đổi khi tạo yêu cầu. Bản nháp đã được lưu; kiểm tra lại dữ liệu trước khi gửi duyệt.</string>
+    <string name="dev_rollback_create">Lưu yêu cầu quay lại</string>
+    <string name="dev_review_changed">Thiết bị, người duyệt hoặc chính sách đã thay đổi. Kiểm tra lại trước khi lưu và gửi yêu cầu.</string>
+    <string name="dev_rollback_versions">Bản đang cài: %1$s\nBản quay lại: %2$s</string>
+    <string name="dev_rollback_review_missing">Chưa tải đủ thông tin phiên bản quay lại. Tải lại để kiểm tra trước khi gửi duyệt.</string>
+    <string name="dev_rollback_stale">Bản đang cài không còn khớp cơ sở của yêu cầu này. Tạo yêu cầu quay lại mới từ lịch sử thiết bị.</string>
+    <string name="dev_recreate_rollback">Tạo yêu cầu quay lại mới</string>
+    <string name="dev_missing_devices">Môi trường chưa có thiết bị. Liên hệ quản trị viên để bổ sung.</string>
+    <string name="dev_missing_approvers">Dự án chưa đủ người duyệt cho yêu cầu này. Liên hệ quản trị viên để bổ sung.</string>
+    <string name="dev_project_context">Dự án: %1$s · %2$s</string>
+</resources>

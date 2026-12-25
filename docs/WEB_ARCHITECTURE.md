@@ -1,5 +1,7 @@
 # Kiến trúc web quản lý ReleasePass
 
+> Cập nhật 06/12/2026: tài liệu hiện hành là [Kiến trúc web 3 role](WEB_ARCHITECTURE_3_ROLES.md), dùng cùng [ma trận quyền 3 role](ROLE_SPEC_3.md). Backend/bridge/web đã áp dụng mô hình mới. Nội dung 5 role bên dưới được giữ để tham chiếu lịch sử, không thay thế đặc tả quyền mới.
+
 Ngày cập nhật: 26/11/2026. Đối tượng: nhóm xây dựng web và nhóm tích hợp backend. Bản bàn giao gồm nền tảng applet V2 hiện có và yêu cầu mở rộng tại mục 10–15: hồ sơ có chức vụ/ảnh, hạn mức ký duyệt, so sánh APK, kiểm chứng chữ ký/hash, duyệt hai người và khóa phát hành theo dự án.
 
 **Cập nhật demo V3:** thẻ demo và phần backend/bridge/runner tối thiểu đã nâng cấp cho luồng một người duyệt, hạn mức/ledger, chức vụ và ảnh trên thẻ. Giao diện chưa thay đổi. Các bảng đề xuất bên dưới vẫn là yêu cầu cho sản phẩm, không tự coi duyệt đôi/so sánh permission/freeze đã có. API demo V3 đã triển khai và các khác biệt được liệt kê tại [CARD_V3 mục 10](CARD_V3.md#10-tích-hợp-demo-v3-đang-chạy); ưu tiên OpenAPI hiện hành khi tích hợp. Ảnh chưa đồng bộ backend.

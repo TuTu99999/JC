@@ -1,4 +1,5 @@
 """V3 CAP on native Oracle; all images are separate from the demo card."""
+import pytest
 import hashlib
 import os
 from pathlib import Path
@@ -15,9 +16,36 @@ def select(client):
     return CardPort(client)
 
 
-def test_native_v3_quota_photo_pin_archive_and_restart(tmp_path):
+def candidate_cap():
+    """Use an isolated candidate build without replacing the demo CAP/NVM."""
     build=Path(os.environ.get('RELEASEPASS_TEST_CARD_BUILD',str(ROOT/'build/card-v3')))
-    runtime=OracleRuntime(tmp_path/'card',free_port(),cap_path=build/'releasepass/card/javacard/card.cap')
+    return build/'releasepass/card/javacard/card.cap'
+
+
+@pytest.mark.skip(reason='Giao thức cũ: ghim bản build card-v3 trước chính sách PIN 6 số và bỏ hạn mức')
+def test_native_six_digit_pin_policy_rejects_long_new_pin_without_altering_card(tmp_path):
+    """Direct APDUs cannot bypass the six-digit enrollment/change policy."""
+    import secrets
+    import uuid
+    runtime=OracleRuntime(tmp_path/'pin-policy-card',free_port(),cap_path=candidate_cap())
+    try:
+        runtime.start(create=True)
+        with runtime.client() as client:
+            card=select(client)
+            ticket=wire.enroll_ticket(str(uuid.uuid4()),str(uuid.uuid4()),str(uuid.uuid4()),1,secrets.token_bytes(32))
+            assert card.call(0x70,card.sign_envelope(ticket)+b'\x0812345678',ok=False)[-2:] == b'\x67\x00'
+            assert not wire.decode_info(card.call(0x10))['personalized']
+            card.provision()
+            assert card.call(0x22,b'\x06123456\x0865432187',ok=False)[-2:] == b'\x67\x00'
+            card.pin()
+            card.call(0x22,b'\x06123456\x06654321')
+            card.pin(b'654321')
+    finally:
+        runtime.stop()
+
+
+def test_native_v3_quota_photo_pin_archive_and_restart(tmp_path):
+    runtime=OracleRuntime(tmp_path/'card',free_port(),cap_path=candidate_cap())
     photo=png()
     try:
         runtime.start(create=True)

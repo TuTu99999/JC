@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="22dp">
+        <ProgressBar android:id="@+id/connection_loading" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="center_horizontal" android:visibility="gone" />
+        <TextView android:id="@+id/connection_error" style="@style/Text.ReleasePass.Small" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/rp_red" android:accessibilityLiveRegion="polite" android:visibility="gone" />
+        <TextView android:id="@+id/connection_saved" style="@style/Text.ReleasePass.Small" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/connection_saved" android:textColor="@color/rp_teal" android:visibility="gone" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/connection_help" style="@style/Widget.ReleasePass.Button.Text" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/modal_help"/>
+        <com.google.android.material.button.MaterialButton android:id="@+id/connection_error_help" style="@style/Widget.ReleasePass.Button.Text" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/modal_error_help" android:visibility="gone"/>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:background="@drawable/bg_surface" android:padding="16dp">
+            <TextView style="@style/Text.ReleasePass.Section" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/connection_server" android:layout_marginBottom="16dp" />
+            <com.google.android.material.textfield.TextInputLayout style="@style/Widget.ReleasePass.TextInput" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="@string/live_server_label">
+                <com.google.android.material.textfield.TextInputEditText android:id="@+id/login_server" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="textUri" android:maxLines="1" android:maxLength="4096" android:saveEnabled="false" android:importantForAutofill="no" />
+            </com.google.android.material.textfield.TextInputLayout>
+            <TextView android:id="@+id/connection_server_locked" style="@style/Text.ReleasePass.Small" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/connection_server_locked" android:layout_marginTop="8dp" android:visibility="gone" />
+            <LinearLayout android:id="@+id/connection_bridge_fields" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:layout_marginTop="24dp">
+                <TextView style="@style/Text.ReleasePass.Section" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/connection_service" android:layout_marginBottom="16dp" />
+                <com.google.android.material.textfield.TextInputLayout style="@style/Widget.ReleasePass.TextInput" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="@string/connection_service_address">
+                    <com.google.android.material.textfield.TextInputEditText android:id="@+id/approval_url" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="textUri" android:maxLength="4096" android:maxLines="1" android:saveEnabled="false" android:importantForAutofill="no" />
+                </com.google.android.material.textfield.TextInputLayout>
+                <TextView android:id="@+id/connection_pairing_status" style="@style/Text.ReleasePass.Small" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginVertical="8dp" />
+                <com.google.android.material.textfield.TextInputLayout style="@style/Widget.ReleasePass.TextInput" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="@string/approval_bridge_pairing" app:endIconMode="password_toggle">
+                    <com.google.android.material.textfield.TextInputEditText android:id="@+id/approval_pairing" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="textPassword" android:maxLength="1024" android:saveEnabled="false" android:importantForAutofill="no" />
+                </com.google.android.material.textfield.TextInputLayout>
+                <LinearLayout android:id="@+id/connection_card_fields" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:layout_marginTop="16dp">
+                    <com.google.android.material.textfield.TextInputLayout style="@style/Widget.ReleasePass.TextInput" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="@string/approval_bridge_reader">
+                        <com.google.android.material.textfield.TextInputEditText android:id="@+id/approval_reader" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="text" android:maxLength="200" android:saveEnabled="false" android:importantForAutofill="no" android:hint="@string/connection_reader_auto" />
+                    </com.google.android.material.textfield.TextInputLayout>
+                    <com.google.android.material.button.MaterialButton android:id="@+id/native_readers" style="@style/Widget.ReleasePass.Button.Secondary" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/connection_choose_reader" />
+                    <TextView android:id="@+id/connection_card_status" style="@style/Text.ReleasePass.Small" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginVertical="8dp" />
+                    <com.google.android.material.button.MaterialButton android:id="@+id/approval_connect" style="@style/Widget.ReleasePass.Button.Secondary" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/connection_connect_card" />
+                    <com.google.android.material.button.MaterialButton android:id="@+id/approval_disconnect" style="@style/Widget.ReleasePass.Button.Secondary" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/approval_bridge_disconnect" android:visibility="gone" />
+                </LinearLayout>
+            </LinearLayout>
+            <com.google.android.material.button.MaterialButton android:id="@+id/connection_save" style="@style/Widget.ReleasePass.Button.Primary" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:text="@string/connection_save" />
+            <com.google.android.material.button.MaterialButton android:id="@+id/connection_logout" style="@style/Widget.ReleasePass.Button.Secondary" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/live_logout" android:visibility="gone" />
+        </LinearLayout>
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

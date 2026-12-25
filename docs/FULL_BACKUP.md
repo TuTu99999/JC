@@ -108,3 +108,15 @@ Wrapper chỉ chạy lệnh cập nhật khi bản full backup đạt. Guard nâ
 Phục hồi vận hành phải làm vào nơi cách ly bằng cả bộ cùng thời điểm, không ghép DB cũ với NVM/journal mới. Chuẩn bị runtime/driver tương thích và quyền đọc DPAPI; giữ schema vì mã hóa trường dùng schema trong AAD. Không cho hệ thống vừa phục hồi phát hành ngay: vô hiệu phiên/challenge/approval tồn đọng, đối soát deployment với Emulator thực tế và kiểm tra tính liên tục counter/PIN/khóa trước khi mở lại quyền. `verify` hiện chỉ dựng bản sao để kiểm tra rồi dọn, không tự ghi đè dữ liệu vận hành hoặc cấp lại quyền từ snapshot cũ.
 
 Nguồn: [thiết lập Task Scheduler](https://learn.microsoft.com/en-us/powershell/module/scheduledtasks/new-scheduledtasksettingsset?view=windowsserver2025-ps), [kiểu đăng nhập của task](https://learn.microsoft.com/en-us/windows/win32/taskschd/principal-logontype), [backup PostgreSQL](https://www.postgresql.org/docs/18/backup.html).
+
+
+## Dự phòng khóa backup bằng passphrase
+
+`backup-key.dpapi` (cả bản ở `data` lẫn bản trong mỗi thư mục backup) chỉ mở được bằng đúng tài khoản Windows này. Mất ổ C, cài lại Windows hoặc chuyển máy thì mọi `.rpsys` trên D/E đều không mở được. Bản escrow giải quyết việc này mà không đổi lịch 21h (task vẫn dùng DPAPI, không cần ai nhập gì).
+
+- `python -m releasepass.backup_escrow create` sinh passphrase ngẫu nhiên 30 ký tự Crockford base32 (150 bit, không phân biệt hoa thường), **hiện đúng một lần**, bắt gõ lại để xác nhận đã chép. Ghi `backup-key.escrow.json` vào `D:\JavaCard\backups\full` và `E:\ReleasePassBackups\full`, đọc lại cả hai bản trước khi báo thành công. `--own-passphrase` để tự đặt (tối thiểu 20 ký tự).
+- Escrow = khóa backup 32 byte bọc AES-256-GCM bằng khóa dẫn xuất scrypt (N=2^17, r=8, p=1, salt 16 byte ngẫu nhiên). Passphrase **không lưu ở đâu** trong hệ thống: cất trong trình quản lý mật khẩu và một bản giấy, tách khỏi máy.
+- Diễn tập định kỳ: `python -m releasepass.backup_escrow check` (nhập passphrase; báo lỗi nếu khóa backup đã đổi mà chưa tạo escrow mới).
+- Máy mới/tài khoản mới: chép project và một `.rpsys` cùng `backup-key.escrow.json`, chạy `python -m releasepass.backup_escrow restore --file <escrow>`. Lệnh bọc lại khóa bằng DPAPI của tài khoản mới vào `data/backup-key.dpapi` (không ghi đè nếu đã có khóa khác), sau đó dùng `python -m releasepass.full_backup verify --file <.rpsys>` và quy trình phục hồi như thường.
+- Gói `.rpsys` của stack hiện tại chứa sẵn `persistence.key` (master key giải mã `recovery_secrets`), DB dump và toàn bộ NVM/CAP, nên chỉ cần passphrase là phục hồi đủ. Mất **cả** passphrase lẫn khóa DPAPI thì không phục hồi được; đó là chủ ý.
+- Gói đồng bộ của stack gốc trước cutover (`synchronized\rpstack-*.rpsys`, không phải `integration`) giữ khóa trường DB gốc dưới dạng DPAPI; trên máy mới chỉ phần khóa đó là không đọc được.

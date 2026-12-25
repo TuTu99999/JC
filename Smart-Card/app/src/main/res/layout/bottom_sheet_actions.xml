@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:padding="20dp" android:background="@drawable/bg_request_sheet">
+    <TextView android:id="@+id/sheet_title" style="@style/Text.ReleasePass.Section" android:layout_width="match_parent" android:layout_height="wrap_content" android:accessibilityHeading="true" android:layout_marginBottom="12dp" />
+    <TextView android:id="@+id/sheet_description" style="@style/Text.ReleasePass.Small" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="12dp" android:visibility="gone" />
+    <com.google.android.material.textfield.TextInputLayout android:id="@+id/sheet_search_input" style="@style/Widget.ReleasePass.TextInput" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="@string/picker_search" android:layout_marginBottom="12dp" app:endIconMode="clear_text">
+        <com.google.android.material.textfield.TextInputEditText android:id="@+id/sheet_search" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="text" android:maxLines="1" android:saveEnabled="false" android:importantForAutofill="no" />
+    </com.google.android.material.textfield.TextInputLayout>
+    <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+        <androidx.recyclerview.widget.RecyclerView android:id="@+id/sheet_list" android:layout_width="match_parent" android:layout_height="match_parent" android:clipToPadding="false" app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
+        <TextView android:id="@+id/sheet_empty" style="@style/Text.ReleasePass.Small" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_gravity="center" android:gravity="center" android:padding="20dp" android:text="@string/picker_empty" android:visibility="gone" />
+    </FrameLayout>
+    <com.google.android.material.button.MaterialButton android:id="@+id/sheet_close" style="@style/Widget.ReleasePass.Button.Secondary" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="@string/modal_close" />
+</LinearLayout>

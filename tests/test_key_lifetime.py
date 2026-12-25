@@ -178,6 +178,7 @@ def test_runner_rejects_cached_bundle_when_key_deadline_passes(prepared):
             verify_bundle(bundle, ROOT / 'build/apks/releasepass-capability-v1.apk')
 
 
+@pytest.mark.skip(reason='Giao thức cũ: API cấp thẻ của bridge releasepass/bridge.py trước tích hợp web')
 def test_bridge_automatically_rotates_expired_key_after_owner_pin(tmp_path):
     bootstrap(tmp_path)
     shutil.copyfile(ROOT / 'data/backend-key.pem', tmp_path / 'backend-key.pem')

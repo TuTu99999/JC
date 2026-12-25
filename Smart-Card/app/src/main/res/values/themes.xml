@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Base.Theme.SmartCard" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/rp_teal</item>
+        <item name="colorOnPrimary">@color/rp_on_dark</item>
+        <item name="colorSecondary">@color/rp_violet</item>
+        <item name="colorSurface">@color/rp_surface</item>
+        <item name="colorOnSurface">@color/rp_ink</item>
+        <item name="android:colorBackground">@color/rp_background</item>
+        <item name="android:fontFamily">@font/be_vietnam_pro</item>
+        <item name="textAppearanceBodyLarge">@style/TextAppearance.ReleasePass.BodyLarge</item>
+        <item name="textAppearanceBodyMedium">@style/TextAppearance.ReleasePass.BodyMedium</item>
+        <item name="textAppearanceBodySmall">@style/TextAppearance.ReleasePass.BodySmall</item>
+        <item name="textAppearanceLabelLarge">@style/TextAppearance.ReleasePass.LabelLarge</item>
+        <item name="textAppearanceLabelMedium">@style/TextAppearance.ReleasePass.LabelMedium</item>
+        <item name="textAppearanceLabelSmall">@style/TextAppearance.ReleasePass.LabelSmall</item>
+        <item name="textAppearanceTitleLarge">@style/TextAppearance.ReleasePass.TitleLarge</item>
+        <item name="textAppearanceTitleMedium">@style/TextAppearance.ReleasePass.TitleMedium</item>
+        <item name="textAppearanceTitleSmall">@style/TextAppearance.ReleasePass.TitleSmall</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowActionModeOverlay">true</item>
+        <item name="android:windowBackground">@color/rp_background</item>
+    </style>
+    <style name="Theme.SmartCard" parent="Base.Theme.SmartCard"/>
+</resources>

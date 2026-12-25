@@ -8,7 +8,7 @@ import javacardx.apdu.ExtendedLength;
 public final class CapabilityApplet extends Applet implements ExtendedLength {
     private final byte[] temp=JCSystem.makeTransientByteArray((short)1024,JCSystem.CLEAR_ON_DESELECT);
     private final MessageDigest sha=MessageDigest.getInstance(MessageDigest.ALG_SHA_256,false);
-    private final CardHmac cardHmac=new CardHmac();
+    private final CardHmac cardHmac=new CardHmac(sha);
     private KeyPair pair;
     private RandomData random;
     private short counter;

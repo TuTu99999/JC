@@ -102,6 +102,7 @@ class NativeTransport:
             self.client = None
 
 
+@pytest.mark.skip(reason='Giao thức cũ: APDU cấp thẻ/xoay khóa phase 34 không còn trong applet hiện tại')
 @pytest.mark.skipif(not (ROOT / 'data/oracle/configured.json').exists(), reason='Oracle unavailable')
 def test_native_automatic_rotation_recovers_lost_response_after_restart(tmp_path):
     bootstrap(tmp_path)

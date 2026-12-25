@@ -12,7 +12,7 @@ from cryptography.hazmat.primitives import hashes
 from cryptography.hazmat.primitives.asymmetric import ec
 from fastapi import Depends, Header, HTTPException, Request
 from fastapi.responses import FileResponse, JSONResponse
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, ValidationInfo, field_validator
 from starlette.concurrency import run_in_threadpool
 
 from . import protocol as wire
@@ -21,6 +21,7 @@ from .store import now
 from .card_keys import require_usable_key
 from .pin_policy import require_current_pin
 from .responses import ArtifactResponse, ReleaseRequestResponse, SigningChallengeResponse, ApprovalResponse, RevocationResponse
+from .profile_validation import profile_text
 
 
 class Body(BaseModel):
@@ -33,6 +34,13 @@ class Profile(Body):
     employee_code: str = Field(default='', max_length=64)
     email: str = Field(default='', max_length=128)
     department: str = Field(default='', max_length=128)
+
+    @field_validator('*', mode='before')
+    @classmethod
+    def validate_profile_text(cls, value, info: ValidationInfo):
+        if isinstance(value, str):
+            return profile_text(info.field_name, value)
+        return value
 
 
 class ApkPolicy(Body):

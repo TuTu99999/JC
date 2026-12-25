@@ -1,0 +1,85 @@
+/* Real browser + real isolated Oracle; validates the actual enrollment click. */
+const { chromium } = require('../web/node_modules/@playwright/test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+(async () => {
+  const browser = await chromium.launch({ channel: 'msedge', headless: true });
+  try {
+    const page = await browser.newPage({ viewport: { width: 1180, height: 900 } });
+    const errors = [];
+    const posted = [];
+    page.on('pageerror', error => errors.push(error.message));    page.on('request', request => {
+      if (request.method() === 'POST' && request.url().includes('/bridge/enrollments/')) posted.push(request.url());
+    });
+    await page.goto(process.argv[2] + '/card-console');
+    await page.getByLabel('Tài khoản', { exact: true }).fill('admin');
+    await page.getByLabel('Mật khẩu', { exact: true }).fill('test');
+    await page.getByRole('button', { name: 'Đăng nhập', exact: true }).click();
+    await page.getByRole('button', { name: 'Kết nối', exact: true }).click();
+    await page.getByText('Đã kết nối · Thẻ chưa có PIN', { exact: true }).waitFor();
+    const button = page.locator('#enroll');
+    const status = page.locator('#enroll-feedback');
+    await button.click();
+    await status.filter({ hasText: 'Chưa gửi yêu cầu cấp thẻ' }).waitFor();
+    assert.equal(posted.length, 0);
+    await page.locator('#enroll-name').fill('Pham Khac Tu');
+    await page.locator('#enroll-employee').fill('NV-FEEDBACK');
+    await page.locator('#enroll-email').fill('invalid-email');
+    await page.locator('#enroll-pin').fill('123456');
+    await page.locator('#enroll-confirm').fill('123456');
+    await button.click();
+    await status.filter({ hasText: 'Email ban đầu' }).waitFor();
+    assert.equal(posted.length, 0);
+    await page.locator('#enroll-email').fill('tu@example.test');
+    await page.locator('#enroll-confirm').fill('654321');
+    await button.click();
+    await status.filter({ hasText: 'Hai lần nhập PIN ban đầu chưa trùng nhau' }).waitFor();
+    assert.equal(posted.length, 0);
+    await page.locator('#enroll-photo').setInputFiles({ name: 'empty.png', mimeType: 'image/png', buffer: Buffer.alloc(0) });
+    await page.getByText('Ảnh phải có dung lượng lớn hơn 0.', { exact: true }).waitFor();
+    assert.equal(posted.length, 0);
+    await page.locator('#enroll-photo').setInputFiles(process.argv[3]);
+    await page.getByText('Đã chọn ảnh. Kiểm tra ảnh trước khi lưu.', { exact: true }).waitFor();
+    const preparedPhoto = await page.locator('#enroll-photo-preview').getAttribute('src');
+    const storedPhotoBytes = Buffer.from(preparedPhoto.split(',')[1], 'base64').length;
+    assert.ok(storedPhotoBytes > 0 && storedPhotoBytes <= 32000);
+    const dimensions = await page.locator('#enroll-photo-preview').evaluate(async image => {
+      await image.decode(); return { width: image.naturalWidth, height: image.naturalHeight };
+    });
+    assert.ok(dimensions.width <= 256 && dimensions.height <= 256);
+    await page.locator('#enroll-pin').fill('123456');
+    await page.locator('#enroll-confirm').fill('123456');
+    const sending = page.waitForResponse(response => response.url().endsWith('/bridge/enrollments/personalize'));
+    await button.click();
+    const response = await sending;
+    assert.equal(response.status(), 200);
+    const data = (await response.json()).result;
+    assert.equal(data.photo_stored, true);
+    await status.filter({ hasText: 'Cấp thẻ thành công cho approver' }).waitFor();
+    assert.ok((await status.textContent()).includes(data.id));
+    assert.equal(await status.getAttribute('class'), 'form-feedback success');
+    assert.equal(await page.locator('#enroll-pin').inputValue(), '');
+    assert.ok(!(await status.textContent()).includes('123456'));
+    assert.equal(posted.length, 2);
+    const position = await status.boundingBox();
+    const buttonPosition = await button.boundingBox();
+    assert.ok(position.y >= buttonPosition.y + buttonPosition.height);
+    await status.screenshot({ path: process.argv[4] });
+    await page.getByRole('button', { name: 'Đăng xuất', exact: true }).click();
+    await page.getByLabel('Tài khoản', { exact: true }).fill('approver');
+    await page.getByLabel('Mật khẩu', { exact: true }).fill('test');
+    await page.getByRole('button', { name: 'Đăng nhập', exact: true }).click();
+    await page.getByRole('button', { name: 'Kết nối', exact: true }).click();
+    await page.getByLabel('PIN hiện tại', { exact: true }).fill('123456');
+    await page.getByRole('button', { name: 'Xác thực PIN', exact: true }).click();
+    await page.getByText('Xác thực PIN thành công. Hồ sơ đã được đọc từ thẻ.', { exact: true }).waitFor();
+    assert.equal(await page.locator('#display-name').inputValue(), 'Pham Khac Tu');
+    await page.getByRole('button', { name: 'Đọc ảnh từ thẻ', exact: true }).click();
+    await page.getByText('Đã đọc ảnh trực tiếp từ thẻ.', { exact: true }).waitFor();
+    assert.equal(await page.locator('#photo').getAttribute('src'), preparedPhoto);
+    await page.getByRole('button', { name: 'Đăng xuất', exact: true }).click();
+    assert.deepEqual(errors, []);
+    process.stdout.write(JSON.stringify({ card_id: data.id, validation_before_send: true, visible_success: true,
+      photo_readback: true, source_photo_bytes: fs.statSync(process.argv[3]).size, stored_photo_bytes: storedPhotoBytes }));
+  } finally { await browser.close(); }
+})().catch(error => { process.stderr.write(error.stack + '\n'); process.exitCode = 1; });

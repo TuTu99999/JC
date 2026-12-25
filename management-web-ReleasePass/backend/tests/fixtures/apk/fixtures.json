@@ -1,0 +1,48 @@
+[
+  {
+    "file": "app-v1.apk",
+    "package_name": "com.releasepass.demo",
+    "version_code": "1",
+    "version_name": "1.0.0",
+    "signing_key": "main",
+    "certificate_sha256": "47c3a934c4d2ef5bc3c947271a80c2662a7503b17d20aadee8133b97bf841807",
+    "permissions": [
+      "android.permission.INTERNET",
+      "android.permission.ACCESS_NETWORK_STATE",
+      "android.permission.VIBRATE"
+    ],
+    "size": 8530,
+    "sha256": "b0c7b9e97c3917f6e8e55629e16fc16f4ee4be4ffb2ac6046401f7ef688afa11"
+  },
+  {
+    "file": "app-v2.apk",
+    "package_name": "com.releasepass.demo",
+    "version_code": "2",
+    "version_name": "1.1.0",
+    "signing_key": "main",
+    "certificate_sha256": "47c3a934c4d2ef5bc3c947271a80c2662a7503b17d20aadee8133b97bf841807",
+    "permissions": [
+      "android.permission.INTERNET",
+      "android.permission.ACCESS_NETWORK_STATE",
+      "android.permission.CAMERA",
+      "android.permission.ACCESS_FINE_LOCATION"
+    ],
+    "size": 8530,
+    "sha256": "6390b2b693c621e6db8891b1575cbb8b2a9c80d27ee0f6e3d391f5fa87086a9b"
+  },
+  {
+    "file": "app-otherkey.apk",
+    "package_name": "com.releasepass.demo",
+    "version_code": "2",
+    "version_name": "1.1.0-otherkey",
+    "signing_key": "other",
+    "certificate_sha256": "f862a3ffcd1cbaec7b9475624572404f017262df0c540d83dd4e01c9cd944851",
+    "permissions": [
+      "android.permission.INTERNET",
+      "android.permission.ACCESS_NETWORK_STATE",
+      "android.permission.VIBRATE"
+    ],
+    "size": 8532,
+    "sha256": "a66d1573aa6123b513ba9c025bd51bd7e2d08a3d6686361c973a19faa081b6b3"
+  }
+]

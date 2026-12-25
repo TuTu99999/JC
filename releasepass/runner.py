@@ -104,9 +104,13 @@ class Android:
         environment.setdefault('ANDROID_USER_HOME',str(ROOT/'data/android-user'))
         environment.setdefault('ANDROID_SDK_HOME',str(ROOT/'data/android-home'))
         environment.setdefault('USERPROFILE',str(Path.home()))
-        result=subprocess.run([str(self.adb),'-s',self.serial,*map(str,arguments)],capture_output=True,text=True,timeout=timeout,env=environment)
+        # No console window per adb call: a deploy runs several, each flashing a black window on Windows.
+        result=subprocess.run([str(self.adb),'-s',self.serial,*map(str,arguments)],capture_output=True,text=True,timeout=timeout,env=environment,
+            creationflags=subprocess.CREATE_NO_WINDOW if os.name=='nt' else 0)
         if result.returncode:
-            raise RuntimeError('ADB_COMMAND_FAILED_'+arguments[0].upper())
+            # Keep adb's own reason (e.g. INSTALL_FAILED_VERSION_DOWNGRADE) so the report says why.
+            reason=re.search(r'INSTALL_FAILED_[A-Z_]+|INSTALL_PARSE_FAILED_[A-Z_]+',result.stdout+result.stderr)
+            raise RuntimeError('ADB_COMMAND_FAILED_'+arguments[0].upper()+(':'+reason.group(0) if reason else ''))
         return result.stdout
 
     def observe(self,package):

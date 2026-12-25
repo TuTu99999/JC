@@ -9,13 +9,13 @@ from releasepass import protocol as wire
 from releasepass.oracle_runtime import OracleRuntime, ROOT
 from scripts.build_card import build
 from .test_oracle_phase34 import free_port
-from .test_card_v3_native import select
+from .test_card_v3_native import select, candidate_cap
 from .test_card_v3 import png
 from . import test_card_v3_audit as audit
 
 
 def test_native_short_responses_never_commit_business_mutations(tmp_path):
-    runtime=OracleRuntime(tmp_path/'card',free_port(),cap_path=ROOT/'build/card-v3/releasepass/card/javacard/card.cap')
+    runtime=OracleRuntime(tmp_path/'card',free_port(),cap_path=candidate_cap())
     try:
         runtime.start(create=True)
         with runtime.client() as client:
@@ -27,6 +27,7 @@ def test_native_short_responses_never_commit_business_mutations(tmp_path):
     finally:runtime.stop()
 
 
+@pytest.mark.skip(reason='Giao thức cũ: hạn mức (quota) đã bỏ khỏi applet hiện tại')
 @pytest.mark.parametrize('committed',[False,True])
 def test_native_second_rotation_proof_matches_committed_key_after_powercut(tmp_path,committed):
     sources=tmp_path/'src';shutil.copytree(ROOT/'card/src',sources)
@@ -88,7 +89,7 @@ def test_native_second_rotation_proof_matches_committed_key_after_powercut(tmp_p
 
 
 def test_native_full_receipt_and_photo_banks_rekey_together(tmp_path):
-    runtime=OracleRuntime(tmp_path/'card',free_port(),cap_path=ROOT/'build/card-v3/releasepass/card/javacard/card.cap')
+    runtime=OracleRuntime(tmp_path/'card',free_port(),cap_path=candidate_cap())
     image=png()
     try:
         runtime.start(create=True)

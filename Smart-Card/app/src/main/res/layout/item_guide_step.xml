@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:paddingVertical="12dp" android:gravity="top" android:baselineAligned="false">
+    <TextView android:id="@+id/guide_number" style="@style/Text.ReleasePass.Badge" android:layout_width="wrap_content" android:layout_height="wrap_content" android:background="@drawable/bg_badge_teal" android:textColor="@color/rp_teal" android:layout_marginEnd="12dp" android:importantForAccessibility="no" />
+    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+        <TextView android:id="@+id/guide_step_title" style="@style/Text.ReleasePass.CardTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:accessibilityHeading="true" />
+        <TextView android:id="@+id/guide_step_body" style="@style/Text.ReleasePass.Small" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" />
+    </LinearLayout>
+</LinearLayout>

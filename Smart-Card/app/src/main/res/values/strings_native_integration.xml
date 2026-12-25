@@ -1,0 +1,4 @@
+<resources>
+    <string name="native_profile_consent">Xác nhận cập nhật hồ sơ của Admin</string>
+    <string name="native_profile_no_changes">Không có yêu cầu cập nhật hồ sơ đang chờ.</string>
+</resources>

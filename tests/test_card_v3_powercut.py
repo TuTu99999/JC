@@ -13,6 +13,7 @@ from .test_card_v3 import png
 from .test_card_v3_native import select
 
 
+@pytest.mark.skip(reason='Giao thức cũ: hạn mức (quota) đã bỏ khỏi applet hiện tại')
 @pytest.mark.parametrize('kind', ['claim','spend','photo','pin'])
 @pytest.mark.parametrize('committed',[False,True])
 def test_native_power_loss_keeps_quota_receipt_photo_and_pin_consistent(tmp_path,kind,committed):

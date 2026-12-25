@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="wrap_content">
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingStart="24dp" android:paddingEnd="24dp" android:paddingTop="8dp">
+    <com.google.android.material.textfield.TextInputLayout android:id="@+id/gh_repo_input" style="@style/Widget.ReleasePass.TextInput" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="@string/gh_repo" app:helperText="@string/gh_repo_help">
+        <com.google.android.material.textfield.TextInputEditText android:id="@+id/gh_repo" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="textVisiblePassword" android:maxLines="1" android:importantForAutofill="no" />
+    </com.google.android.material.textfield.TextInputLayout>
+    <com.google.android.material.textfield.TextInputLayout android:id="@+id/gh_artifact_input" style="@style/Widget.ReleasePass.TextInput" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:hint="@string/gh_artifact" app:helperText="@string/gh_artifact_help">
+        <com.google.android.material.textfield.TextInputEditText android:id="@+id/gh_artifact" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="textVisiblePassword" android:maxLines="1" android:importantForAutofill="no" />
+    </com.google.android.material.textfield.TextInputLayout>
+    <com.google.android.material.textfield.TextInputLayout android:id="@+id/gh_token_input" style="@style/Widget.ReleasePass.TextInput" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:hint="@string/gh_token">
+        <com.google.android.material.textfield.TextInputEditText android:id="@+id/gh_token" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="textPassword" android:maxLines="1" android:saveEnabled="false" android:importantForAutofill="no" />
+    </com.google.android.material.textfield.TextInputLayout>
+    <com.google.android.material.textfield.TextInputLayout android:id="@+id/gh_login_input" style="@style/Widget.ReleasePass.TextInput" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:hint="@string/gh_login" app:helperText="@string/gh_login_help">
+        <com.google.android.material.textfield.TextInputEditText android:id="@+id/gh_login" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="textVisiblePassword" android:maxLines="1" android:importantForAutofill="no" />
+    </com.google.android.material.textfield.TextInputLayout>
+    <TextView android:id="@+id/gh_settings_error" style="@style/Text.ReleasePass.Small" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:textColor="@color/rp_red" android:visibility="gone" />
+</LinearLayout>
+</androidx.core.widget.NestedScrollView>

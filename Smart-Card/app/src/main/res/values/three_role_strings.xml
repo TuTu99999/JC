@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nav_work">Công việc</string>
+    <string name="nav_projects">Dự án</string>
+    <string name="nav_account">Tài khoản</string>
+    <string name="work_my_requests">Yêu cầu của tôi</string>
+    <string name="work_assigned">Chờ tôi duyệt</string>
+    <string name="work_history_rollback">Lịch sử và rollback</string>
+    <string name="work_project_content">Nội dung dự án</string>
+    <string name="work_personal_card">Thẻ của tôi</string>
+    <string name="work_card_connect">Kết nối và đọc thẻ</string>
+    <string name="work_read_group">Tra cứu</string>
+    <string name="work_legacy_access">Tài khoản còn quyền theo phiên bản máy chủ hiện tại. Liên hệ quản trị viên khi chuyển sang mô hình quyền mới.</string>
+    <string name="work_advanced">Công cụ nâng cao</string>
+    <string name="work_next_action">Bắt đầu công việc</string>
+    <string name="work_shortcuts">Truy cập nhanh</string>
+    <string name="work_home_intro">Công việc và thông tin theo quyền của bạn.</string>
+    <string name="work_intro">Chọn công việc trong dự án hiện tại.</string>
+    <string name="work_project_intro">APK, yêu cầu và lịch sử của dự án đang chọn.</string>
+    <string name="work_card_intro">Kết nối, xác thực và quản lý thẻ cá nhân của bạn.</string>
+    <string name="work_account_intro">Đổi mật khẩu và đăng xuất.</string>
+    <string name="work_home_approver">Xem các yêu cầu đang chờ bạn xem xét.</string>
+    <string name="work_home_developer">Theo dõi và tiếp tục xử lý yêu cầu đã tạo.</string>
+    <string name="work_home_reader">Chọn dự án để xem dữ liệu được cấp quyền.</string>
+    <string name="work_no_project">Chưa chọn dự án</string>
+    <string name="work_choose_project">Chọn dự án để xem quyền của bạn.</string>
+    <string name="work_empty">Chưa có công việc phù hợp với quyền hiện tại.</string>
+    <string name="work_password_pending">Đổi mật khẩu chưa được hỗ trợ trong phiên bản kết nối hiện tại. Liên hệ quản trị viên khi cần hỗ trợ.</string>
+    <string name="deployment_role_pending">Approver đã có thể chuẩn bị triển khai. Gửi lệnh chạy đang chờ dịch vụ JC cập nhật.</string>
+    <string name="profile_admin_required">Bạn có thể tự sửa email. Để thay đổi thông tin định danh hoặc ảnh, liên hệ quản trị viên.</string>
+    <string name="pin_new_format">PIN mới phải gồm đúng 6 chữ số.</string>
+    <string name="pin_initial_format">PIN ban đầu gồm đúng 6 chữ số.</string>
+    <string name="flow_install_pending">Approver kiểm chứng và chuẩn bị lượt triển khai sau khi đủ duyệt. Phần gửi lệnh chạy từ Android đang chờ dịch vụ JC cập nhật hợp đồng.</string>
+    <string name="flow_legacy_role_title">Quyền từ máy chủ hiện tại</string>
+    <string name="flow_legacy_role_body">Tài khoản còn quyền cũ trong dự án. App giữ tương thích; quyền này không tự chuyển thành Developer hoặc Approver.</string>
+    <string name="pin_confirmation_mismatch">PIN xác nhận không khớp.</string>
+    <string name="card_not_enrolled">Thẻ chưa được cấp. Liên hệ quản trị viên.</string>
+</resources>

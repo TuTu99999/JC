@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:tools="http://schemas.android.com/tools" android:id="@+id/nav_graph" app:startDestination="@id/nav_home">
+    <fragment android:id="@+id/mobileAccessFragment" android:name="com.example.smartcard.ui.auth.MobileAccessFragment" android:label="@string/mobile_access_title" tools:layout="@layout/fragment_mobile_access" />
+    <action android:id="@+id/action_require_mobile_access" app:destination="@id/mobileAccessFragment" app:launchSingleTop="true" app:popUpTo="@id/nav_graph" app:popUpToInclusive="true" />
+    <navigation android:id="@+id/nav_home" app:startDestination="@id/homeFragment">
+        <fragment android:id="@+id/homeFragment" android:name="com.example.smartcard.ui.home.HomeFragment" android:label="@string/title_home" tools:layout="@layout/fragment_workspace" />
+        <action android:id="@+id/action_open_home" app:destination="@id/homeFragment" app:launchSingleTop="true" />
+    </navigation>
+    <navigation android:id="@+id/nav_work" app:startDestination="@id/workFragment">
+        <fragment android:id="@+id/workFragment" android:name="com.example.smartcard.ui.work.WorkFragment" android:label="@string/nav_work" tools:layout="@layout/fragment_workspace" />
+        <action android:id="@+id/action_open_work" app:destination="@id/workFragment" app:launchSingleTop="true" />
+    </navigation>
+    <navigation android:id="@+id/nav_projects" app:startDestination="@id/projectsFragment">
+        <fragment android:id="@+id/projectsFragment" android:name="com.example.smartcard.ui.home.ProjectsFragment" android:label="@string/title_projects" tools:layout="@layout/fragment_projects" />
+        <fragment android:id="@+id/projectOverviewFragment" android:name="com.example.smartcard.ui.home.ProjectOverviewFragment" android:label="@string/work_project_content" tools:layout="@layout/fragment_workspace" />
+        <fragment android:id="@+id/requestsFragment" android:name="com.example.smartcard.ui.requests.RequestsFragment" android:label="@string/title_requests" tools:layout="@layout/fragment_release_list" />
+        <fragment android:id="@+id/requestFormFragment" android:name="com.example.smartcard.ui.requests.RequestFormFragment" android:label="@string/title_request_form" tools:layout="@layout/fragment_request_form">
+            <argument android:name="request_id" app:argType="string" app:nullable="true" android:defaultValue="@null" />
+        </fragment>
+        <fragment android:id="@+id/requestDetailFragment" android:name="com.example.smartcard.ui.requests.RequestDetailFragment" android:label="@string/title_request_detail" tools:layout="@layout/fragment_request_detail">
+            <argument android:name="request_id" app:argType="string" app:nullable="true" android:defaultValue="@null" />
+        </fragment>
+        <fragment android:id="@+id/comparisonFragment" android:name="com.example.smartcard.ui.requests.ComparisonFragment" android:label="@string/title_comparison" tools:layout="@layout/fragment_approval">
+            <argument android:name="request_id" app:argType="string" app:nullable="true" android:defaultValue="@null" />
+        </fragment>
+        <fragment android:id="@+id/signFragment" android:name="com.example.smartcard.ui.requests.SignFragment" android:label="@string/title_sign" tools:layout="@layout/fragment_approval">
+            <argument android:name="request_id" app:argType="string" app:nullable="true" android:defaultValue="@null" />
+        </fragment>
+        <fragment android:id="@+id/approvalGroupFragment" android:name="com.example.smartcard.ui.requests.ApprovalGroupFragment" android:label="@string/title_approval_group" tools:layout="@layout/fragment_approval">
+            <argument android:name="request_id" app:argType="string" app:nullable="true" android:defaultValue="@null" />
+        </fragment>
+        <fragment android:id="@+id/verificationFragment" android:name="com.example.smartcard.ui.requests.VerificationFragment" android:label="@string/title_verification" tools:layout="@layout/fragment_approval">
+            <argument android:name="request_id" app:argType="string" app:nullable="true" android:defaultValue="@null" />
+        </fragment>
+        <fragment android:id="@+id/artifactsFragment" android:name="com.example.smartcard.ui.artifacts.ArtifactsFragment" android:label="@string/title_artifacts" tools:layout="@layout/fragment_release_list" />
+        <fragment android:id="@+id/uploadFragment" android:name="com.example.smartcard.ui.artifacts.UploadFragment" android:label="@string/title_upload" tools:layout="@layout/fragment_upload" />
+        <fragment android:id="@+id/deploymentsFragment" android:name="com.example.smartcard.ui.deployments.DeploymentsFragment" android:label="@string/title_deployments" tools:layout="@layout/fragment_deployment_list" />
+        <fragment android:id="@+id/prepareFragment" android:name="com.example.smartcard.ui.deployments.PrepareFragment" android:label="@string/title_prepare" tools:layout="@layout/fragment_prepare">
+            <argument android:name="request_id" app:argType="string" app:nullable="true" android:defaultValue="@null" />
+        </fragment>
+        <fragment android:id="@+id/deploymentDetailFragment" android:name="com.example.smartcard.ui.deployments.DeploymentDetailFragment" android:label="@string/title_deployment_detail" tools:layout="@layout/fragment_deployment_detail">
+            <argument android:name="deployment_id" app:argType="string" app:nullable="true" android:defaultValue="@null" />
+        </fragment>
+        <fragment android:id="@+id/rollbackFragment" android:name="com.example.smartcard.ui.deployments.RollbackFragment" android:label="@string/title_rollback" tools:layout="@layout/fragment_rollback">
+            <argument android:name="deployment_id" app:argType="string" app:nullable="true" android:defaultValue="@null" />
+        </fragment>
+        <fragment android:id="@+id/investigationFragment" android:name="com.example.smartcard.ui.investigation.InvestigationFragment" android:label="@string/title_investigation" tools:layout="@layout/fragment_investigation">
+            <argument android:name="deployment_id" app:argType="string" app:nullable="true" android:defaultValue="@null" />
+        </fragment>
+        <fragment android:id="@+id/historyFragment" android:name="com.example.smartcard.ui.history.HistoryFragment" android:label="@string/title_history" tools:layout="@layout/fragment_deployment_list" />
+        <action android:id="@+id/action_open_projects" app:destination="@id/projectsFragment" app:launchSingleTop="true" />
+        <action android:id="@+id/action_open_requests" app:destination="@id/requestsFragment" app:launchSingleTop="true" />
+        <action android:id="@+id/action_open_request_form" app:destination="@id/requestFormFragment" app:launchSingleTop="true" />
+        <action android:id="@+id/action_open_request_detail" app:destination="@id/requestDetailFragment" app:launchSingleTop="true" />
+        <action android:id="@+id/action_open_comparison" app:destination="@id/comparisonFragment" app:launchSingleTop="true" />
+        <action android:id="@+id/action_open_sign" app:destination="@id/signFragment" app:launchSingleTop="true" />
+        <action android:id="@+id/action_open_approval_group" app:destination="@id/approvalGroupFragment" app:launchSingleTop="true" />
+        <action android:id="@+id/action_open_verification" app:destination="@id/verificationFragment" app:launchSingleTop="true" />
+        <action android:id="@+id/action_open_history" app:destination="@id/historyFragment" app:launchSingleTop="true" />
+        <action android:id="@+id/action_open_artifacts" app:destination="@id/artifactsFragment" app:launchSingleTop="true" />
+        <action android:id="@+id/action_open_upload" app:destination="@id/uploadFragment" app:launchSingleTop="true" />
+        <action android:id="@+id/action_open_deployments" app:destination="@id/deploymentsFragment" app:launchSingleTop="true" />
+        <action android:id="@+id/action_open_prepare" app:destination="@id/prepareFragment" app:launchSingleTop="true" />
+        <action android:id="@+id/action_open_deployment_detail" app:destination="@id/deploymentDetailFragment" app:launchSingleTop="true" />
+        <action android:id="@+id/action_open_rollback" app:destination="@id/rollbackFragment" app:launchSingleTop="true" />
+        <action android:id="@+id/action_open_investigation" app:destination="@id/investigationFragment" app:launchSingleTop="true" />
+        <action android:id="@+id/action_open_project_overview" app:destination="@id/projectOverviewFragment" app:launchSingleTop="true" />
+    </navigation>
+    <navigation android:id="@+id/nav_card" app:startDestination="@id/cardHubFragment">
+        <fragment android:id="@+id/cardHubFragment" android:name="com.example.smartcard.ui.card.CardHubFragment" android:label="@string/nav_card" tools:layout="@layout/fragment_workspace" />
+        <fragment android:id="@+id/cardFragment" android:name="com.example.smartcard.ui.card.CardFragment" android:label="@string/title_card" tools:layout="@layout/fragment_approval" />
+        <fragment android:id="@+id/cardAuthFragment" android:name="com.example.smartcard.ui.card.CardAuthFragment" android:label="@string/title_card_auth" tools:layout="@layout/fragment_approval" />
+        <fragment android:id="@+id/profileFragment" android:name="com.example.smartcard.ui.card.ProfileFragment" android:label="@string/title_profile" tools:layout="@layout/fragment_profile" />
+        <fragment android:id="@+id/photoFragment" android:name="com.example.smartcard.ui.card.PhotoFragment" android:label="@string/title_photo" tools:layout="@layout/fragment_photo" />
+        <fragment android:id="@+id/changePinFragment" android:name="com.example.smartcard.ui.card.ChangePinFragment" android:label="@string/title_change_pin" tools:layout="@layout/fragment_change_pin" />
+        <fragment android:id="@+id/quotaFragment" android:name="com.example.smartcard.ui.card.QuotaFragment" android:label="@string/title_quota" tools:layout="@layout/fragment_quota_list" />
+        <fragment android:id="@+id/quotaClaimFragment" android:name="com.example.smartcard.ui.card.QuotaClaimFragment" android:label="@string/title_quota_claim" tools:layout="@layout/fragment_quota_claim">
+            <argument android:name="grant_id" app:argType="string" app:nullable="true" android:defaultValue="@null" />
+        </fragment>
+        <fragment android:id="@+id/quotaHistoryFragment" android:name="com.example.smartcard.ui.card.QuotaHistoryFragment" android:label="@string/title_quota_history" tools:layout="@layout/fragment_quota_list" />
+        <action android:id="@+id/action_open_card" app:destination="@id/cardFragment" app:launchSingleTop="true" />
+        <action android:id="@+id/action_open_card_auth" app:destination="@id/cardAuthFragment" app:launchSingleTop="true" />
+        <action android:id="@+id/action_open_profile" app:destination="@id/profileFragment" app:launchSingleTop="true" />
+        <action android:id="@+id/action_open_photo" app:destination="@id/photoFragment" app:launchSingleTop="true" />
+        <action android:id="@+id/action_open_change_pin" app:destination="@id/changePinFragment" app:launchSingleTop="true" />
+        <action android:id="@+id/action_open_quota" app:destination="@id/quotaFragment" app:launchSingleTop="true" />
+        <action android:id="@+id/action_open_quota_claim" app:destination="@id/quotaClaimFragment" app:launchSingleTop="true" />
+        <action android:id="@+id/action_open_quota_history" app:destination="@id/quotaHistoryFragment" app:launchSingleTop="true" />
+        <action android:id="@+id/action_open_card_hub" app:destination="@id/cardHubFragment" app:launchSingleTop="true" />
+    </navigation>
+    <navigation android:id="@+id/nav_account" app:startDestination="@id/moreFragment">
+        <fragment android:id="@+id/changePasswordFragment" android:name="com.example.smartcard.ui.auth.ChangePasswordFragment" android:label="@string/backend_password_title" tools:layout="@layout/fragment_change_password"/>
+        <action android:id="@+id/action_open_change_password" app:destination="@id/changePasswordFragment" app:launchSingleTop="true"/>
+        <fragment android:id="@+id/moreFragment" android:name="com.example.smartcard.ui.more.MoreFragment" android:label="@string/title_more" tools:layout="@layout/fragment_workspace" />
+        <fragment android:id="@+id/recoveryFragment" android:name="com.example.smartcard.ui.account.RecoveryFragment" android:label="@string/account_recovery_title" tools:layout="@layout/fragment_account_list" />
+        <fragment android:id="@+id/uiStatesFragment" android:name="com.example.smartcard.ui.more.UiStatesFragment" android:label="@string/title_ui_states" tools:layout="@layout/fragment_unavailable" />
+        <fragment android:id="@+id/backendToolsFragment" android:name="com.example.smartcard.ui.backend.BackendToolsFragment" android:label="@string/backend_tools_title" tools:layout="@layout/fragment_backend_tools" />
+        <action android:id="@+id/action_open_recovery" app:destination="@id/recoveryFragment" app:launchSingleTop="true" />
+        <action android:id="@+id/action_open_more" app:destination="@id/moreFragment" app:launchSingleTop="true" />
+        <action android:id="@+id/action_open_ui_states" app:destination="@id/uiStatesFragment" app:launchSingleTop="true" />
+        <action android:id="@+id/action_open_backend_tools" app:destination="@id/backendToolsFragment" />
+    </navigation>
+    <fragment android:id="@+id/connectionFragment" android:name="com.example.smartcard.ui.more.ConnectionFragment" android:label="@string/title_connection" tools:layout="@layout/fragment_connection" />
+    <action android:id="@+id/action_open_connection" app:destination="@id/connectionFragment" app:launchSingleTop="true" />
+    <fragment android:id="@+id/loginFragment" android:name="com.example.smartcard.ui.auth.LoginFragment" android:label="@string/title_login" tools:layout="@layout/fragment_login" />
+    <action android:id="@+id/action_require_login" app:destination="@id/loginFragment" app:popUpTo="@id/nav_graph" app:popUpToInclusive="true" app:launchSingleTop="true" />
+    <action android:id="@+id/action_require_project" app:destination="@id/nav_projects" app:popUpTo="@id/nav_graph" app:popUpToInclusive="true" app:launchSingleTop="true" />
+    <action android:id="@+id/action_open_login" app:destination="@id/loginFragment" app:launchSingleTop="true" />
+    <action android:id="@+id/action_enter_workspace" app:destination="@id/nav_home" app:popUpTo="@id/nav_graph" app:popUpToInclusive="true" app:launchSingleTop="true" />
+</navigation>

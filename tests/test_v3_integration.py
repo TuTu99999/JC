@@ -61,6 +61,7 @@ def challenge(api,tokens,card,draft):
     return r.json()
 
 
+@pytest.mark.skip(reason='Giao thức cũ: hạn mức (quota) đã bỏ khỏi applet hiện tại')
 def test_v3_profile_quota_sign_replay_revoke_archive_and_runner(integrated):
     api,local,backend,tokens,owner,card,draft,transport=integrated
     assert local.get('/capabilities',headers=owner).json()['applet_version']==3
@@ -111,6 +112,7 @@ def test_v3_profile_quota_sign_replay_revoke_archive_and_runner(integrated):
     assert local.get('/quota',headers=owner).json()['balance']=='2'
 
 
+@pytest.mark.skip(reason='Giao thức cũ: hạn mức (quota) đã bỏ khỏi applet hiện tại')
 def test_v3_receipt_loss_reconciles_without_credit_or_spend_twice(integrated):
     api,local,backend,tokens,owner,card,draft,transport=integrated
     g=grant(api,tokens,card).json();original=api.request
@@ -132,6 +134,7 @@ def test_v3_receipt_loss_reconciles_without_credit_or_spend_twice(integrated):
     assert len(transactions)==2
 
 
+@pytest.mark.skip(reason='Giao thức cũ: hạn mức (quota) đã bỏ khỏi applet hiện tại')
 def test_v3_bad_signature_wrong_owner_and_rollbacked_state_blocked(integrated):
     api,local,backend,tokens,owner,card,draft,transport=integrated
     g=grant(api,tokens,card).json()

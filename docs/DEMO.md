@@ -1,5 +1,23 @@
 # Thử ReleasePass phase 0–7 trên Oracle
 
+## Web hiện tại: tạo thẻ và PIN 6 số
+
+**Hồ sơ/ảnh theo quyền mới:** Admin nhập hồ sơ và chọn ảnh ngay trong form cấp thẻ. Form nhận ảnh PNG/JPEG hợp lệ, dung lượng lớn hơn 0; không còn giới hạn 32.000 byte đối với ảnh gốc. Ảnh lớn được tự thu nhỏ/nén trên laptop thành bản sao phù hợp với bộ nhớ thẻ và có xem trước. Tệp gốc không bị thay đổi. Thông tin được ghi lên thẻ và mã hóa; ảnh được đồng bộ lên DB để web hiển thị.
+
+Với thẻ đã cấp: Admin vào **Thẻ và chính sách → Quản lý thẻ và hồ sơ**. Trong khung bên dưới, chủ thẻ nhập PIN ở **Xác thực chủ thẻ và đọc hồ sơ**, Admin sửa nội dung/chọn ảnh/lý do, rồi chủ thẻ nhập lại PIN ở **Chủ thẻ xác nhận PIN và lưu thay đổi**. Sau mỗi lần đọc/ghi, bridge ngắt thẻ và xóa trạng thái PIN. PIN không được gửi tới backend; backend kiểm bằng chứng ECC từ applet và ghi audit.
+
+Approver tại **Thẻ của tôi** chỉ được sửa **email**, xem hồ sơ và đọc ảnh. Không còn ô chọn/tải ảnh. Họ tên, đơn vị, chức vụ, ảnh do Admin quản lý. Mã nhân viên trên thẻ hiện tại cố định; cần đổi thì cấp lại thẻ.
+
+Mở `http://127.0.0.1:5173`. Admin vào **Thẻ và chính sách → Quản lý thẻ và hồ sơ**. Trong khung thao tác, nhập tên rồi bấm **Tạo thẻ trống → Dùng thẻ này**. Chọn chủ thẻ có role Approver, điền hồ sơ và PIN đúng **6 chữ số** hai lần, rồi bấm **Cấp thẻ và tạo PIN**. Tạo thẻ trống chưa đồng nghĩa đã cấp cho một tài khoản.
+
+Mỗi thẻ mới có file `data/oracle-cards/<slot-id>/card.nvm` và bản CAP riêng. **Thẻ hiện tại (ban đầu)** vẫn dùng `data/oracle-card/card.nvm`. Chọn lại thẻ trong danh sách để đổi thẻ đang đặt vào cùng đầu đọc Oracle PC/SC; phiên PIN cũ kết thúc. Chỉ Admin được tạo/chuyển thẻ và không thể chuyển khi đầu đọc đang do phiên khác giữ. Backup toàn hệ thống bao gồm tất cả các ảnh thẻ và danh sách chọn thẻ.
+
+Approver đổi PIN tại tab riêng **Đổi PIN**. PIN mới phải đúng 6 số, khác PIN hiện tại và lần đổi liền trước; dữ liệu được mã hóa lại. Thẻ cũ đang dùng PIN dài hơn vẫn cho nhập PIN cũ để chuyển sang PIN 6 số. Không reset hoặc cài đè applet lên thẻ cũ.
+
+Để APK có màn hình và biểu tượng trên Android, Developer dùng `build/demo-apk/ReleasePass-v1-UI.apk` hoặc `ReleasePass-v2-UI.apk`. Với thiết bị đã có bản 1, tạo yêu cầu nâng cấp bằng v2-UI, ký duyệt và triển khai theo luồng bình thường. `ReleasePass Preview` là package thử giao diện riêng, không phải bằng chứng đã triển khai package của dự án.
+
+Tài khoản mọi role có tab **Đổi mật khẩu** cho mật khẩu web. Đổi thành công kết thúc tất cả phiên đăng nhập, không đổi PIN thẻ.
+
 Hiện thẻ demo đã nâng lên **V3** với hồ sơ/chức vụ/ảnh mã hóa và hạn mức ký; backend/bridge/runner đã tương thích, giao diện giữ nguyên. Lượt duyệt mới tốn 1 lượt, ký hủy không tốn. Đã cấp 100 lượt qua Admin + PIN/ECC, nghiệm thu cài/rollback/hủy còn 96. Xem [CARD_V3.md](CARD_V3.md) và [nghiệm thu V3](validation/V3_VALIDATION.md). Các mô tả V2 phía dưới là nền tảng được V3 kế thừa.
 
 ## Web demo phát hành

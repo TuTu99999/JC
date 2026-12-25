@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
+        <com.google.android.material.progressindicator.LinearProgressIndicator android:id="@+id/inv_loading" android:layout_width="match_parent" android:layout_height="wrap_content" android:indeterminate="true" android:visibility="gone" />
+        <TextView android:id="@+id/inv_context" style="@style/Text.ReleasePass.Small" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/rp_muted" />
+        <TextView android:id="@+id/inv_error" style="@style/Text.ReleasePass.Small" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:padding="12dp" android:background="@drawable/bg_badge_red" android:textColor="@color/rp_red" android:accessibilityLiveRegion="polite" android:visibility="gone" />
+        <TextView android:id="@+id/inv_provider" style="@style/Text.ReleasePass.Small" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:padding="12dp" android:background="@drawable/bg_badge_amber" android:textColor="@color/rp_amber" android:text="@string/inv_provider_missing" android:visibility="gone" />
+
+        <LinearLayout android:id="@+id/inv_new" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:orientation="vertical" android:padding="16dp" android:background="@drawable/bg_surface" android:visibility="gone">
+            <com.google.android.material.textfield.TextInputLayout android:id="@+id/inv_description_input" style="@style/Widget.ReleasePass.TextInput" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="@string/inv_description" app:counterEnabled="true" app:counterMaxLength="1000">
+                <com.google.android.material.textfield.TextInputEditText android:id="@+id/inv_description" android:layout_width="match_parent" android:layout_height="wrap_content" android:minLines="3" android:gravity="top" android:inputType="textMultiLine|textCapSentences" android:maxLength="1000" android:saveEnabled="false" android:hint="@string/inv_description_hint" />
+            </com.google.android.material.textfield.TextInputLayout>
+            <com.google.android.material.button.MaterialButton android:id="@+id/inv_start" style="@style/Widget.ReleasePass.Button.Primary" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="@string/inv_start" app:icon="@drawable/ic_lucide_scan_line" />
+        </LinearLayout>
+        <TextView android:id="@+id/inv_empty" style="@style/Text.ReleasePass.Small" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:text="@string/inv_empty" android:visibility="gone" />
+
+        <LinearLayout android:id="@+id/inv_case" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:orientation="vertical" android:padding="16dp" android:background="@drawable/bg_surface" android:visibility="gone">
+            <TextView android:id="@+id/inv_status" style="@style/Text.ReleasePass.Badge" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+            <TextView android:id="@+id/inv_summary" style="@style/Text.ReleasePass.CardTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" />
+            <TextView android:id="@+id/inv_case_description" style="@style/Text.ReleasePass.Small" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:textColor="@color/rp_muted" />
+            <TextView style="@style/Text.ReleasePass.Caption" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:text="@string/inv_agents" />
+            <TextView android:id="@+id/inv_agents" style="@style/Text.ReleasePass.Small" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" />
+            <TextView android:id="@+id/inv_issue" style="@style/Text.ReleasePass.Small" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:padding="12dp" android:background="@drawable/bg_badge_amber" android:textColor="@color/rp_amber" android:visibility="gone" />
+            <TextView android:id="@+id/inv_report" style="@style/Text.ReleasePass.Body" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:textIsSelectable="true" android:visibility="gone" />
+            <TextView android:id="@+id/inv_updated" style="@style/Text.ReleasePass.Caption" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" />
+            <com.google.android.material.button.MaterialButton android:id="@+id/inv_cancel" style="@style/Widget.ReleasePass.Button.Secondary" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="@string/inv_cancel" android:visibility="gone" />
+        </LinearLayout>
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true">
+    <!-- Same blocks as the web detail page: what is installed, progress, result, then actions. -->
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingHorizontal="20dp" android:paddingBottom="20dp">
+        <include layout="@layout/view_deployment_status" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/deploy_mark_unknown" style="@style/Widget.ReleasePass.Button.Secondary" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/backend_tool_mark_unknown" android:visibility="gone" />
+
+        <LinearLayout android:id="@+id/deploy_detail_content" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:visibility="gone">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:background="@drawable/bg_surface" android:padding="16dp">
+                <TextView style="@style/Text.ReleasePass.CardTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/deploy_detail_target" />
+                <TextView android:id="@+id/deploy_target" style="@style/Text.ReleasePass.Small" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:lineSpacingExtra="6dp" />
+            </LinearLayout>
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:orientation="vertical" android:background="@drawable/bg_surface" android:padding="16dp">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">
+                    <TextView style="@style/Text.ReleasePass.CardTitle" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/deploy_detail_progress" />
+                    <TextView android:id="@+id/deploy_status" style="@style/Text.ReleasePass.Badge" android:layout_width="wrap_content" android:layout_height="wrap_content" android:accessibilityLiveRegion="polite" />
+                </LinearLayout>
+                <TextView android:id="@+id/deploy_steps" style="@style/Text.ReleasePass.Small" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:lineSpacingExtra="8dp" />
+                <TextView android:id="@+id/deploy_reason" style="@style/Text.ReleasePass.Small" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:padding="12dp" android:background="@drawable/bg_badge_neutral" android:breakStrategy="simple" android:textIsSelectable="true" android:visibility="gone" />
+                <TextView android:id="@+id/deploy_result" style="@style/Text.ReleasePass.Small" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:padding="12dp" android:background="@drawable/bg_badge_teal" android:textColor="@color/rp_teal" android:visibility="gone" />
+                <TextView android:id="@+id/deploy_run_notice" style="@style/Text.ReleasePass.Caption" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" />
+            </LinearLayout>
+
+            <com.google.android.material.button.MaterialButton android:id="@+id/deploy_run" style="@style/Widget.ReleasePass.Button.Primary" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="@string/deploy_live_run" />
+            <com.google.android.material.button.MaterialButton android:id="@+id/deploy_check" style="@style/Widget.ReleasePass.Button.Secondary" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/deploy_live_check" />
+            <com.google.android.material.button.MaterialButton android:id="@+id/deploy_investigate" style="@style/Widget.ReleasePass.Button.Secondary" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/title_investigation" app:icon="@drawable/ic_lucide_scan_line" android:visibility="gone" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+                <com.google.android.material.button.MaterialButton android:id="@+id/deploy_request" style="@style/Widget.ReleasePass.Button.Secondary" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="@string/deploy_live_request" />
+                <com.google.android.material.button.MaterialButton android:id="@+id/deploy_rollback" style="@style/Widget.ReleasePass.Button.Secondary" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:text="@string/deploy_live_rollback" />
+            </LinearLayout>
+
+            <com.google.android.material.button.MaterialButton android:id="@+id/deploy_technical_toggle" style="@style/Widget.ReleasePass.Button.Text" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:paddingStart="0dp" android:text="@string/deploy_detail_technical" app:icon="@drawable/ic_lucide_chevron_down" app:iconGravity="end" />
+            <TextView android:id="@+id/deploy_details" style="@style/Text.ReleasePass.Mono" android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="12dp" android:background="@drawable/bg_surface" android:breakStrategy="simple" android:lineSpacingExtra="4dp" android:visibility="gone" />
+        </LinearLayout>
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

@@ -1,5 +1,6 @@
 """Regression cases found by tracing V3 state transitions, not just happy paths."""
 import hashlib
+import os
 import secrets
 import uuid
 from contextlib import contextmanager
@@ -59,7 +60,8 @@ def test_short_le_rotation_does_not_switch_key(card):
 
 
 def test_short_le_personalize_leaves_card_blank_and_retryable(monkeypatch):
-    monkeypatch.setenv('RELEASEPASS_TEST_CARD_BUILD',str(ROOT/'build/card-v3'))
+    if not os.environ.get('RELEASEPASS_TEST_CARD_BUILD'):
+        monkeypatch.setenv('RELEASEPASS_TEST_CARD_BUILD',str(ROOT/'build/card-v3'))
     transport=AppletHarness(auto_authorize=False)
     try:
         transport.connect(transport.readers()[0]);checked(select(transport,wire.AID))

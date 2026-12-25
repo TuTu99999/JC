@@ -34,7 +34,7 @@ def card_grant(info, nonce, instruction, payload, issued_at, key_expires_at, pin
     from .card_v3 import GUARDED_COMMANDS as V3_COMMANDS
     if len(nonce) != 32 or instruction not in V3_COMMANDS:
         raise ValueError('Invalid card operation')
-    return (CARD_GRANT_DOMAIN + uid(info['card_id']) + uid(info['user_id'])
+    return (CARD_GRANT_DOMAIN + card_uid(info['card_id']) + uid(info['user_id'])
             + int(info['key_version']).to_bytes(2, 'big') + nonce
             + bytes([instruction, flags]) + (payload_hash if payload_hash is not None else hashlib.sha256(payload).digest())
             + struct.pack('>QQQ', issued_at, key_expires_at, pin_expires_at))
@@ -52,13 +52,13 @@ def receipt_batch_hash(receipts):
 def archive_ticket(info, count, counter, digest):
     if not 1 <= count <= RECEIPT_CAPACITY or len(digest) != 32:
         raise ValueError('Invalid receipt archive')
-    return (ARCHIVE_DOMAIN + uid(info['card_id']) + int(info['key_version']).to_bytes(2, 'big')
+    return (ARCHIVE_DOMAIN + card_uid(info['card_id']) + int(info['key_version']).to_bytes(2, 'big')
             + count.to_bytes(2, 'big') + int(counter).to_bytes(8, 'big') + digest)
 
 
 def rotation_ticket(rotation_id, card_id, user_id, old_version, new_version, old_public_key, nonce):
     import hashlib
-    return (ROTATE_DOMAIN + uuid.UUID(rotation_id).bytes + uuid.UUID(card_id).bytes + uuid.UUID(user_id).bytes
+    return (ROTATE_DOMAIN + uuid.UUID(rotation_id).bytes + card_uid(card_id) + uuid.UUID(user_id).bytes
             + struct.pack('>HH', old_version, new_version) + hashlib.sha256(old_public_key).digest() + nonce)
 
 
@@ -95,7 +95,7 @@ DECISION_FIELDS = (
     ('version_name', 'text', 64), ('version_code', 'int', 8), ('apk_sha256', 'hex', 32),
     ('apk_size', 'int', 8), ('apk_certificate_sha256', 'hex', 32),
     ('environment_id', 'uuid', 16), ('target_device_id', 'uuid', 16),
-    ('requester_id', 'uuid', 16), ('approver_id', 'uuid', 16), ('card_id', 'uuid', 16),
+    ('requester_id', 'uuid', 16), ('approver_id', 'uuid', 16), ('card_id', 'card', 16),
     ('key_version', 'int', 2), ('issued_at', 'int', 8), ('expires_at', 'int', 8),
 )
 PROFILE_FIELDS = (('display_name', 128), ('employee_code', 64), ('email', 128), ('department', 128))
@@ -172,6 +172,8 @@ def encode_descriptor(fields):
         value = fields[name]
         if kind == 'uuid':
             encoded = uid(value)
+        elif kind == 'card':
+            encoded = card_uid(value)
         elif kind == 'int':
             if not isinstance(value, int) or isinstance(value, bool) or value < 1:
                 raise ValueError('Expected a positive unsigned integer')
@@ -213,6 +215,8 @@ def decode_descriptor(data):
                 raise ValueError('Invalid fixed field length')
             if kind == 'uuid':
                 result[name] = str(uuid.UUID(bytes=value))
+            elif kind == 'card':
+                result[name] = decode_card_id(value)
             elif kind == 'int':
                 result[name] = int.from_bytes(value, 'big')
                 if result[name] < 1:
@@ -237,7 +241,7 @@ def decision_ticket(descriptor, challenge_expires_at):
     import hashlib
     fields = decode_descriptor(descriptor)
     return (CHALLENGE_DOMAIN + hashlib.sha256(descriptor).digest() + uid(fields['challenge_id'])
-            + uid(fields['card_id']) + fields['key_version'].to_bytes(2, 'big')
+            + card_uid(fields['card_id']) + fields['key_version'].to_bytes(2, 'big')
             + challenge_expires_at.to_bytes(8, 'big'))
 
 
@@ -281,18 +285,40 @@ def decode_receipt(data):
     return {'descriptor_hex': descriptor.hex(), 'descriptor': fields,
             'sign_counter': str(counter), 'signature_hex': signature.hex()}
 
+CARD_SERIAL_PATTERN = r'RP-[0-9]{4}[A-Z]-(?!0000)[0-9]{4}'
+
+
+def card_uid(value: str) -> bytes:
+    """Card IDs occupy 16 bytes: legacy UUID, or 13 ASCII serial bytes + NULs."""
+    import re
+    if re.fullmatch(CARD_SERIAL_PATTERN, value):
+        return value.encode('ascii') + b'\x00' * 3
+    return uid(value)
+
+
+def decode_card_id(raw: bytes) -> str:
+    if len(raw) != 16:
+        raise ValueError('Card identity must contain 16 bytes')
+    if raw.startswith(b'RP-') and raw[13:] == b'\x00' * 3:
+        value = raw[:13].decode('ascii')
+        if card_uid(value) != raw:
+            raise ValueError('Noncanonical card serial')
+        return value
+    return str(uuid.UUID(bytes=raw))
+
+
 def uid(value: str) -> bytes:
     return uuid.UUID(value).bytes
 
 def enroll_ticket(enrollment_id, card_id, user_id, key_version, nonce):
-    return ENROLL_DOMAIN + uid(enrollment_id) + uid(card_id) + uid(user_id) + struct.pack('>H', key_version) + nonce
+    return ENROLL_DOMAIN + uid(enrollment_id) + card_uid(card_id) + uid(user_id) + struct.pack('>H', key_version) + nonce
 
 def auth_ticket(challenge_id, card_id, user_id, expires_at, nonce, login_digest):
-    return AUTH_DOMAIN + uid(challenge_id) + uid(card_id) + uid(user_id) + struct.pack('>Q', expires_at) + nonce + login_digest
+    return AUTH_DOMAIN + uid(challenge_id) + card_uid(card_id) + uid(user_id) + struct.pack('>Q', expires_at) + nonce + login_digest
 
 
 def pin_state_ticket(challenge_id, card_id, user_id, expires_at, nonce, login_digest):
-    return PIN_STATE_DOMAIN + uid(challenge_id) + uid(card_id) + uid(user_id) + struct.pack('>Q', expires_at) + nonce + login_digest
+    return PIN_STATE_DOMAIN + uid(challenge_id) + card_uid(card_id) + uid(user_id) + struct.pack('>Q', expires_at) + nonce + login_digest
 
 def public_point(key):
     return key.public_bytes(serialization.Encoding.X962, serialization.PublicFormat.UncompressedPoint)
@@ -306,7 +332,7 @@ def command(ins, data=b'', *, extended=False):
     if len(data) > MAX_APDU_DATA:
         raise ValueError('APDU data exceeds 4096 bytes')
     p1=0
-    if ins in (0x31,0x40,0x70) and len(data)>245:
+    if ins in (0x31,0x40,0x70,0x78,0x7A) and len(data)>245:
         import base64
         data=base64.b64encode(data)
         p1=1
@@ -328,5 +354,5 @@ def decode_info(data):
         raise ValueError('Unsupported applet protocol; old DemoApplet is not ReleasePass v1')
     return dict(protocol_version=data[0], personalized=bool(data[1]), retries=data[2],
                 verified=bool(data[3]), key_version=int.from_bytes(data[4:6], 'big'),
-                card_id=str(uuid.UUID(bytes=data[6:22])) if data[1] else None,
+                card_id=decode_card_id(data[6:22]) if data[1] else None,
                 user_id=str(uuid.UUID(bytes=data[22:38])) if data[1] else None)

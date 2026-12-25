@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Lucide icon, ISC License. See THIRD_PARTY_NOTICES.md. -->
+<vector
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="@color/rp_ink"
+        android:strokeWidth="1.8"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M 4.0,3.0 H 9.0 Q 10.0,3.0 10.0,4.0 V 11.0 Q 10.0,12.0 9.0,12.0 H 4.0 Q 3.0,12.0 3.0,11.0 V 4.0 Q 3.0,3.0 4.0,3.0 Z"/>
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="@color/rp_ink"
+        android:strokeWidth="1.8"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M 15.0,3.0 H 20.0 Q 21.0,3.0 21.0,4.0 V 7.0 Q 21.0,8.0 20.0,8.0 H 15.0 Q 14.0,8.0 14.0,7.0 V 4.0 Q 14.0,3.0 15.0,3.0 Z"/>
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="@color/rp_ink"
+        android:strokeWidth="1.8"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M 15.0,12.0 H 20.0 Q 21.0,12.0 21.0,13.0 V 20.0 Q 21.0,21.0 20.0,21.0 H 15.0 Q 14.0,21.0 14.0,20.0 V 13.0 Q 14.0,12.0 15.0,12.0 Z"/>
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="@color/rp_ink"
+        android:strokeWidth="1.8"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M 4.0,16.0 H 9.0 Q 10.0,16.0 10.0,17.0 V 20.0 Q 10.0,21.0 9.0,21.0 H 4.0 Q 3.0,21.0 3.0,20.0 V 17.0 Q 3.0,16.0 4.0,16.0 Z"/>
+</vector>

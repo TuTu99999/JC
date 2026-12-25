@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="16dp"
+    android:layout_marginBottom="14dp"
+    android:background="@drawable/bg_badge_amber"
+    android:id="@+id/project_freeze"
+    android:visibility="gone"
+    android:paddingStart="22dp"
+    android:paddingEnd="22dp">
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:id="@+id/project_freeze_title"
+        android:text="@string/flow_project_frozen"
+        style="@style/Text.ReleasePass.CardTitle"/>
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:id="@+id/project_freeze_body"
+        android:text="@string/flow_project_frozen_body"
+        style="@style/Text.ReleasePass.Caption"
+        android:layout_marginTop="6dp"/>
+</LinearLayout>

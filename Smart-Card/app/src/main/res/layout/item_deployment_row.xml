@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="10dp" android:orientation="vertical"
+    android:paddingHorizontal="16dp" android:paddingTop="14dp" android:paddingBottom="6dp" android:background="@drawable/bg_surface"
+    android:foreground="?attr/selectableItemBackground" android:clickable="true" android:focusable="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">
+        <TextView android:id="@+id/deploy_row_title" style="@style/Text.ReleasePass.CardTitle" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" tools:text="1.0.105 (105)" />
+        <TextView android:id="@+id/deploy_row_current" style="@style/Text.ReleasePass.Badge" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginEnd="6dp" android:background="@drawable/bg_badge_violet" android:textColor="@color/rp_violet" android:text="@string/deploy_current_short" android:visibility="gone" />
+        <TextView android:id="@+id/deploy_row_status" style="@style/Text.ReleasePass.Badge" android:layout_width="wrap_content" android:layout_height="wrap_content" tools:text="Thành công" />
+    </LinearLayout>
+    <TextView android:id="@+id/deploy_row_meta" style="@style/Text.ReleasePass.Small" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:textColor="@color/rp_muted" tools:text="Pixel 7 · 24/12/2026 22:07 · appr1224" />
+    <TextView android:id="@+id/deploy_row_detail" style="@style/Text.ReleasePass.Caption" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:visibility="gone" tools:text="com.releasepass.demoapp" />
+    <com.google.android.material.button.MaterialButton android:id="@+id/deploy_row_investigate" style="@style/Widget.ReleasePass.Button.Text" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="end" android:minHeight="40dp" android:text="@string/deploy_investigate" app:icon="@drawable/ic_lucide_scan_line" xmlns:app="http://schemas.android.com/apk/res-auto" android:visibility="gone" />
+</LinearLayout>

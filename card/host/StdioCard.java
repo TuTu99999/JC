@@ -18,6 +18,20 @@ public final class StdioCard {
     private static String inspect(TestRuntime runtime,String line)throws Exception {
         String[] parts=line.split(" ");
         Object records=field(runtime.applet(),"records");
+        if(parts[0].equals("KEY_STATE")) {
+            String[] names={"enc","mac","wrapEnc","wrapMac"};
+            StringBuilder json=new StringBuilder("{");
+            for(int i=0;i<names.length;i++) {
+                if(i>0)json.append(",");
+                json.append('"').append(names[i]).append("\":").append(((javacard.security.Key)field(records,names[i])).isInitialized());
+            }
+            json.append(",\"workspace_transient\":").append(javacard.framework.JCSystem.isTransient(field(records,"kdf"))!=0);
+            return json.append("}").toString();
+        }
+        if(parts[0].equals("TAMPER_CAPSULE")) {
+            ((byte[])field(records,"pinCapsules"))[Integer.parseInt(parts[1])]^=1;
+            return "OK";
+        }
         if(parts[0].equals("PREPARE_PIN")) {
             byte[] pin=HexFormat.of().parseHex(parts[1]);
             invoke(records,"preparePinChange",new Class<?>[]{byte[].class,short.class,short.class},pin,(short)0,(short)pin.length);
@@ -30,7 +44,11 @@ public final class StdioCard {
         if(parts[0].equals("TAMPER")) { bank[offset+Integer.parseInt(parts[2])]^=1; return "OK"; }
         int size=index==0?576:1088;
         HexFormat hex=HexFormat.of();
-        return "{\"record\":\""+hex.formatHex(bank,offset,offset+size)+"\",\"secret\":\""
+        String capsules="";
+        try {capsules=hex.formatHex((byte[])field(records,"pinCapsules"));}catch(NoSuchFieldException legacy){}
+        int model=capsules.isEmpty()?0:2;
+        try {model=((Byte)field(records,"KEY_MODEL")).intValue();}catch(NoSuchFieldException legacy){}
+        return "{\"key_model\":"+model+",\"pin_capsules\":\""+capsules+"\",\"record\":\""+hex.formatHex(bank,offset,offset+size)+"\",\"secret\":\""
             +hex.formatHex((byte[])field(records,"secret"))+"\",\"salts\":\""
             +hex.formatHex((byte[])field(records,"salts"))+"\",\"salt_slot\":"+field(records,"saltSlot")+"}";
     }
@@ -44,7 +62,7 @@ public final class StdioCard {
         BufferedReader input=new BufferedReader(new InputStreamReader(System.in));
         for(String line;(line=input.readLine())!=null;){
             if(line.equals("RESET")){card.reset();wireOut.println("OK");}
-            else if(line.startsWith("DUMP ") || line.startsWith("TAMPER ") || line.startsWith("PREPARE_PIN ")) {
+            else if(line.equals("KEY_STATE") || line.startsWith("TAMPER_CAPSULE ") || line.startsWith("DUMP ") || line.startsWith("TAMPER ") || line.startsWith("PREPARE_PIN ")) {
                 // These commands exist only in this host test harness, never in a CAP or bridge API.
                 wireOut.println(inspect(runtime,line));
             }
