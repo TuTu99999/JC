@@ -1,13 +1,13 @@
 .venv/
-data/
-backups/
-build/
+/data/
+/backups/
+/build/
 card/bin/
 card/.jcide/
 .jcideslndata/
 card/src/releasepass/card/TrustAnchor.java
 **/TrustAnchor.java
-tools/
+/tools/
 simulator-demo/classes/
 simulator-demo/lib/
 *.log

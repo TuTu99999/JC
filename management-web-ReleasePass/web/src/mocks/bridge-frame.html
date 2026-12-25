@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bridge giả lập — chỉ dùng dev</title>
+<style>
+  body { margin: 0; padding: 1rem; font: 1rem system-ui, sans-serif; color: #172a35; background: #f4fbf9; }
+  h1 { margin: 0 0 .75rem; font-size: 1rem; }
+  label, p { display: block; margin: .55rem 0; }
+  button, select { min-height: 44px; margin: .2rem; padding: .3rem .7rem; font: inherit; }
+  button { color: #173b35; background: white; border: 1px solid #73978e; border-radius: .4rem; }
+  button:disabled { opacity: .55; }
+  [hidden] { display: none; }
+</style>
+<h1>Bridge giả lập — chỉ dùng dev</h1>
+<section id="connect" hidden>
+  <label for="image">Ảnh Oracle</label>
+  <select id="image"><option value="blank">Thẻ mới · chưa cấp</option></select>
+  <div>
+    <button id="create">Tạo ảnh trống</button>
+    <button data-action="connect">Dùng thẻ này</button>
+  </div>
+</section>
+<button id="archive" data-action="archive-receipts" hidden>Lưu trữ biên nhận và xác nhận</button>
+<section id="enroll" hidden>
+  <p>Giả lập xác nhận PIN ban đầu trong bridge.</p>
+  <label><input type="checkbox" id="fail-photo"> Mô phỏng lỗi lưu ảnh</label>
+</section>
+<section id="approval" hidden>
+  <button data-action="connect" hidden>Dùng kết nối hiện tại</button>
+  <p id="approval-hint">Kết nối thẻ để xác minh chủ thẻ.</p>
+</section>
+<div>
+  <button id="complete" data-action="completed">Mô phỏng completed</button>
+  <button data-action="cancelled">Mô phỏng cancelled</button>
+  <button data-action="failed">Mô phỏng failed</button>
+  <button data-action="unknown">Mô phỏng unknown</button>
+  <button data-action="wrong-owner">Mô phỏng sai chủ thẻ</button>
+  <button id="locked" data-action="locked">Mô phỏng thẻ khóa</button>
+</div>
+<p id="status" role="status"></p>
+<div id="sign-navigation" hidden><button id="sign-back">Quay lại</button><button id="sign-reject">Từ chối</button></div>
+<script>
+  const flow = location.pathname.split('/').at(-1)
+  const operation_id = new URLSearchParams(location.search).get('op')
+  const image = document.querySelector('#image')
+  const statusLine = document.querySelector('#status')
+  const buttons = [...document.querySelectorAll('button')]
+  const submissionFlow = flow === 'submit-release'
+  const approvalFlow = flow === 'sign' || flow === 'revoke-approval'
+  const compactSigning = approvalFlow && new URLSearchParams(location.search).get('presentation') === 'compact'
+  const personalFlow = flow === 'claim-quota' || flow === 'change-pin' || (flow === 'reset-pin' || flow === 'unlock-pin')
+  const cardFlow = approvalFlow || personalFlow || submissionFlow
+  let cardConnected = false
+  const complete = document.querySelector('#complete')
+  const endpoint = '/api/mock-bridge/' + (submissionFlow ? 'submission-operations/' : approvalFlow ? 'approval-operations/' : 'operations/') + encodeURIComponent(operation_id)
+  const send = (status, extra = {}) => parent.postMessage({
+    type: 'releasepass.bridge', version: 1, flow, operation_id, status, ...extra,
+  }, location.origin)
+  document.querySelector('#sign-navigation').hidden = !compactSigning
+  for (const action of ['back', 'reject']) document.querySelector('#sign-' + action).onclick = () => {
+    if (cardConnected) parent.postMessage({ type: 'releasepass.bridge.action', version: 1, flow, operation_id, action }, location.origin)
+  }
+  document.querySelector('#connect').hidden = flow !== 'connect'
+  document.querySelector('#enroll').hidden = flow !== 'enroll'
+  document.querySelector('#locked').hidden = flow !== 'connect'
+  document.querySelector('#approval').hidden = !cardFlow
+  if (cardFlow) {
+    complete.disabled = true
+    complete.textContent = flow === 'sign' ? 'Mô phỏng xác thực PIN và ký duyệt' : 'Mô phỏng xác thực PIN và ký hủy'
+  }
+  if (flow === 'claim-quota') complete.textContent = 'Mô phỏng xác thực PIN và nhận hạn mức'
+  if (flow === 'change-pin' || flow === 'reset-pin') complete.textContent = 'Mô phỏng đổi PIN'
+  if (submissionFlow) complete.textContent = 'Mô phỏng PIN và ký xác nhận gửi duyệt'
+  if (flow === 'unlock-pin') complete.textContent = 'Mô phỏng mở khóa giữ PIN cũ'
+  if (flow === 'change-pin') {
+    document.querySelector('#approval').hidden = true
+    for (const button of buttons) if (button !== complete) button.hidden = true
+  }
+  window.addEventListener('message', event => {
+    const data = event.data
+    if (event.source !== parent || event.origin !== location.origin || data?.type !== 'releasepass.mock.connection'
+      || data.flow !== flow || data.operation_id !== operation_id) return
+    if (data.connect || (flow === 'reset-pin' || flow === 'unlock-pin') || (data.connected && (cardFlow || flow === 'connect'))) {
+      if (flow === 'connect') document.querySelector('#connect').hidden = true
+      image.value = data.card_id || 'owned'
+      document.querySelector('button[data-action="connect"]').click()
+    } else if (cardFlow || flow === 'connect') statusLine.textContent = flow === 'change-pin'
+      ? 'Chưa kết nối thẻ. Về Thẻ của tôi để kết nối trước khi đổi PIN.'
+      : 'Chưa kết nối thẻ. Về Thẻ của tôi để kết nối trước khi thao tác.'
+  })
+  if (flow === 'enroll') document.querySelector('#complete').textContent = 'Cấp thẻ — mô phỏng completed'
+  if (flow === 'profile-consent') document.querySelector('#complete').textContent = 'Xác nhận PIN — mô phỏng completed'
+  document.querySelector('#create').addEventListener('click', async () => {
+    buttons.forEach(control => { control.disabled = true })
+    try {
+      const response = await fetch(endpoint + '/images', { method: 'POST' })
+      if (!response.ok) throw new Error()
+      const item = await response.json()
+      image.add(new Option(item.label, item.id, false, true))
+      statusLine.textContent = 'Ảnh trống sẵn sàng để đặt vào đầu đọc.'
+    } catch {
+      statusLine.textContent = 'Không thể tạo ảnh trống.'
+    } finally {
+      buttons.forEach(control => { control.disabled = false })
+    }
+  })
+  async function initialize() {
+    if (flow === 'connect') await fetch(endpoint).then(response => response.ok ? response.json() : []).then(items => {
+      if (!items.length) {
+        image.replaceChildren(new Option('Ảnh Oracle của tôi', 'owned'))
+        document.querySelector('#create').hidden = true
+        complete.hidden = true
+        document.querySelector('button[data-action="connect"]').hidden = true
+      }
+      for (const item of items) image.add(new Option(item.label, item.id))
+    }).catch(() => { statusLine.textContent = 'Không đọc được danh sách ảnh.' })
+    send('ready')
+  }
+  for (const button of buttons.filter(button => button.dataset.action)) {
+    button.addEventListener('click', async () => {
+      const action = button.dataset.action
+      buttons.forEach(control => { control.disabled = true })
+      let terminal = false
+      try {
+        const response = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ flow, action, image: image.value, fail_photo: document.querySelector('#fail-photo').checked }) })
+        if (!response.ok) {
+          const payload = await response.json()
+          if (cardFlow && payload.error?.code && response.status < 500) {
+            send('failed', { error_code: payload.error.code })
+            terminal = true
+            return
+          }
+          throw new Error()
+        }
+        const { status, ...extra } = await response.json()
+        if (cardFlow && status === 'card_connected') {
+          cardConnected = true
+          document.querySelector('#approval-hint').textContent = 'Đã kết nối thẻ. Xác thực PIN để xác nhận thao tác.'
+        }
+        if (flow === 'connect' && status === 'card_connected' && extra.receipt_count > 0) {
+          document.querySelector('#archive').hidden = false
+        }
+        send(status, extra)
+        terminal = ['completed', 'unknown', 'failed', 'cancelled'].includes(status)
+        statusLine.textContent = status === 'card_connected' ? 'Đã đọc danh tính.' : 'Đã trả kết quả mô phỏng.'
+      } catch {
+        statusLine.textContent = 'Không thể xác nhận thao tác mô phỏng.'
+        send('unknown')
+        terminal = true
+      } finally {
+        if (!terminal) {
+          buttons.forEach(control => { control.disabled = false })
+          if (cardFlow) complete.disabled = !cardConnected
+        }
+      }
+    })
+  }
+  void initialize()
+</script>
+</html>

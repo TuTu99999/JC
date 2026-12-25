@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical">
+    <androidx.coordinatorlayout.widget.CoordinatorLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+        <com.google.android.material.appbar.AppBarLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@android:color/transparent" app:elevation="0dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="22dp" app:layout_scrollFlags="scroll">
+                <include layout="@layout/view_account_status" />
+                <TextView android:id="@+id/account_summary" style="@style/Text.ReleasePass.Small" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="12dp" />
+                <com.google.android.material.textfield.TextInputLayout style="@style/Widget.ReleasePass.TextInput" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="@string/account_search">
+                    <com.google.android.material.textfield.TextInputEditText android:id="@+id/account_search" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="text" android:singleLine="true" android:saveEnabled="false" />
+                </com.google.android.material.textfield.TextInputLayout>
+                <com.google.android.material.textfield.TextInputLayout android:id="@+id/backend_reference_layout" style="@style/Widget.ReleasePass.TextInput" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="@string/backend_reference" android:visibility="gone">
+                    <com.google.android.material.textfield.TextInputEditText android:id="@+id/backend_reference" android:layout_width="match_parent" android:layout_height="wrap_content" android:singleLine="true" android:inputType="text" android:saveEnabled="false" android:maxLength="128" />
+                </com.google.android.material.textfield.TextInputLayout>
+                <LinearLayout android:id="@+id/backend_actions" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" />
+                <ImageView android:id="@+id/backend_photo" android:layout_width="match_parent" android:layout_height="wrap_content" android:adjustViewBounds="true" android:maxHeight="256dp" android:contentDescription="@string/account_photo_title" android:visibility="gone" />
+                <TextView android:id="@+id/account_empty" style="@style/Text.ReleasePass.Small" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/backend_empty" android:visibility="gone" />
+            </LinearLayout>
+        </com.google.android.material.appbar.AppBarLayout>
+        <androidx.recyclerview.widget.RecyclerView android:id="@+id/account_list" android:layout_width="match_parent" android:layout_height="match_parent" android:paddingHorizontal="22dp" android:paddingBottom="22dp" android:clipToPadding="false" app:layout_behavior="@string/appbar_scrolling_view_behavior" app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
+    </androidx.coordinatorlayout.widget.CoordinatorLayout>
+    <com.google.android.material.button.MaterialButton android:id="@+id/account_more" style="@style/Widget.ReleasePass.Button.Secondary" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginHorizontal="22dp" android:text="@string/quota_live_more" android:visibility="gone" />
+</LinearLayout>

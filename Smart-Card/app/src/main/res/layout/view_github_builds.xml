@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/gh_card" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp"
+    android:orientation="vertical" android:background="@drawable/bg_surface" android:padding="16dp" android:visibility="gone">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+        <TextView style="@style/Text.ReleasePass.CardTitle" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="@string/gh_title" android:accessibilityHeading="true" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/gh_sync" style="@style/Widget.ReleasePass.Button.Text" android:layout_width="48dp" android:layout_height="48dp" android:minWidth="48dp" android:padding="0dp" android:contentDescription="@string/gh_sync" android:tooltipText="@string/gh_sync" app:icon="@drawable/ic_lucide_refresh_cw" app:iconGravity="textStart" app:iconPadding="0dp" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/gh_settings" style="@style/Widget.ReleasePass.Button.Text" android:layout_width="48dp" android:layout_height="48dp" android:minWidth="48dp" android:padding="0dp" android:contentDescription="@string/gh_settings" android:tooltipText="@string/gh_settings" app:icon="@drawable/ic_lucide_sliders_horizontal" app:iconGravity="textStart" app:iconPadding="0dp" />
+    </LinearLayout>
+    <TextView android:id="@+id/gh_meta" style="@style/Text.ReleasePass.Small" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" />
+    <TextView android:id="@+id/gh_error" style="@style/Text.ReleasePass.Small" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:textColor="@color/rp_red" android:visibility="gone" />
+    <com.google.android.material.button.MaterialButton android:id="@+id/gh_toggle" style="@style/Widget.ReleasePass.Button.Text" android:layout_width="wrap_content" android:layout_height="wrap_content" android:paddingStart="0dp" app:icon="@drawable/ic_lucide_chevron_right" app:iconGravity="end" />
+    <TextView android:id="@+id/gh_builds" android:visibility="gone" style="@style/Text.ReleasePass.Small" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="@string/gh_empty" />
+</LinearLayout>

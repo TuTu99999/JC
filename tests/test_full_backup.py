@@ -10,6 +10,20 @@ from releasepass import full_backup as full
 from releasepass import maintenance
 
 
+def test_selection_includes_every_virtual_card_image_and_pinned_applet(tmp_path, monkeypatch):
+    monkeypatch.setattr(full, 'ROOT', tmp_path)
+    monkeypatch.setattr(full, 'DATA', tmp_path/'data')
+    folder=tmp_path/'data/oracle-cards/slot'
+    folder.mkdir(parents=True)
+    for name in ('card.nvm','card.cap','manifest.json','runtime.stderr.log'):
+        (folder/name).write_bytes(b'test')
+    catalog=folder.parent/'catalog.json'
+    catalog.write_text('{}')
+    selected=set(full.selected_files())
+    assert {catalog,folder/'card.nvm',folder/'card.cap',folder/'manifest.json'} <= selected
+    assert folder/'runtime.stderr.log' not in selected
+
+
 def encrypted_archive(path, manifest, key=b'k' * 32, extra=None):
     with path.open('wb') as target:
         writer = full.EncryptedWriter(target, key)

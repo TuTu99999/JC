@@ -1,0 +1,33 @@
+import { expect, test } from '@playwright/test'
+import { confirmDeveloperSubmission } from './developer-submit-flow'
+import { ensureCardConnection } from './signing-flow'
+
+test('Developer confirms with a personal card before submission; Approver remains separate', async ({ page }) => {
+  await page.goto('/login')
+  await page.getByLabel('Tên đăng nhập').fill('dev1')
+  await page.getByLabel('Mật khẩu', { exact: true }).fill('releasepass-demo')
+  await page.getByRole('button', { name: 'Đăng nhập', exact: true }).click()
+  await page.getByRole('link', { name: 'Tạo yêu cầu', exact: true }).click()
+  await page.getByLabel('Bản APK').selectOption({ label: 'com.releasepass.demo · 1.1.0' })
+  await page.getByRole('button', { name: 'Tiếp tục', exact: true }).click()
+  await page.getByLabel('Môi trường').selectOption({ label: 'staging' })
+  await page.getByLabel('Thiết bị').selectOption({ label: 'Android staging · emulator-5554' })
+  await page.getByRole('form').getByLabel('Người duyệt').selectOption({ label: 'appr1' })
+  await page.getByRole('button', { name: 'Tiếp tục', exact: true }).click()
+  await page.getByLabel('Lý do').fill('Developer card confirmation E2E')
+  await page.getByRole('button', { name: 'Lưu bản nháp', exact: true }).click()
+  await expect(page.getByRole('heading', { name: 'Chi tiết yêu cầu', exact: true })).toBeVisible()
+  await ensureCardConnection(page)
+  await page.getByRole('button', { name: 'Ký xác nhận và gửi duyệt', exact: true }).click()
+  const dialog = page.getByRole('dialog', { name: 'Xác nhận gửi duyệt' })
+  const frame = dialog.frameLocator('iframe')
+  await frame.getByRole('button', { name: 'Mô phỏng sai chủ thẻ', exact: true }).click()
+  await expect(dialog.getByText('Chưa gửi duyệt. Kiểm tra thẻ và tải lại yêu cầu.')).toBeVisible()
+  await dialog.getByRole('button', { name: 'Đóng', exact: true }).last().click()
+  await expect(page.getByRole('button', { name: 'Sửa bản nháp', exact: true })).toBeVisible()
+  await confirmDeveloperSubmission(page)
+  await expect(page.getByRole('button', { name: 'Rút yêu cầu', exact: true })).toBeVisible()
+  await expect(page.getByRole('link', { name: 'Xem và ký duyệt', exact: true })).toHaveCount(0)
+  await expect(page.getByRole('link', { name: 'Chuẩn bị triển khai', exact: true })).toHaveCount(0)
+  await page.screenshot({ path: '../.runtime/developer-submission-ui.png', fullPage: true })
+})

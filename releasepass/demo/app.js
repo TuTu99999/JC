@@ -3,6 +3,7 @@
 const bridgeBase = 'http://127.0.0.1:8765';
 const storageKey = 'releasepass.demo.session';
 const element = (id) => document.getElementById(id);
+let oracleReader = null;
 const state = {
   token: '', pairing: '', demoPin: '', user: null, info: null, registry: null,
   connected: false, authenticated: false, busy: false, expiresAt: 0,
@@ -163,10 +164,9 @@ function render() {
   element('avatar').textContent = state.user ? state.user.username.slice(0, 2).toUpperCase() : '?';
   element('account-button').classList.toggle('authenticated', Boolean(state.user));
   element('account-button').disabled = state.busy;
-  element('reader').disabled = !state.user || state.busy || state.connected;
   element('scan-readers').disabled = !state.user || state.busy || state.connected;
   const connect = element('connect-button');
-  connect.disabled = !state.user || state.busy || (!state.connected && !element('reader').value);
+  connect.disabled = !state.user || state.busy || (!state.connected && !oracleReader);
   connect.className = `button full ${state.connected ? 'disconnect' : 'primary'}`;
   connect.textContent = state.busy ? 'Đang xử lý…' : state.connected ? 'Ngắt kết nối thẻ' : 'Kết nối thẻ →';
   element('pin').disabled = !canVerify;
@@ -228,24 +228,14 @@ async function runAction(action) {
 }
 
 async function scanReaders() {
+  oracleReader = null;
   const result = await bridge('/readers');
-  const select = element('reader');
-  const previous = select.value;
-  select.replaceChildren();
-  for (const name of result.readers) {
-    const option = document.createElement('option');
-    option.value = name;
-    option.textContent = name;
-    select.append(option);
-  }
-  if (!result.readers.length) {
-    select.append(new Option('Chưa tìm thấy đầu đọc', ''));
+  const readers = result.readers.filter(name => /^Oracle Java Card PCSC Reader\b/i.test(name));
+  if (!readers.length) {
     notice('Windows chưa cung cấp đầu đọc PC/SC. Kiểm tra driver và Oracle Simulator.', true);
-  } else {
-    select.value = result.readers.includes(previous) ? previous
-      : result.readers.find((name) => name.includes('Oracle')) || result.readers[0];
-  }
-  log(`Tìm thấy ${result.readers.length} đầu đọc PC/SC.`);
+  } else if (readers.length === 1) oracleReader = readers[0];
+  else notice('Chỉ bật một đầu đọc Oracle để kết nối.', true);
+  log(oracleReader ? 'Đã tìm thấy đầu đọc Oracle.' : 'Chưa xác định được đầu đọc Oracle.');
 }
 
 async function loadRegistry() {
@@ -256,7 +246,8 @@ async function loadRegistry() {
 }
 
 async function connectCard() {
-  state.info = await bridge('/connect', post({ reader: element('reader').value }));
+  if (!oracleReader) throw new Error('Chưa tìm thấy đầu đọc Oracle.');
+  state.info = await bridge('/connect', post({ reader: oracleReader }));
   state.connected = true;
   state.authenticated = false;
   log('Đã chọn applet ReleasePass qua Windows PC/SC.');
@@ -332,7 +323,6 @@ async function checkHealth() {
 }
 
 element('scan-readers').addEventListener('click', () => runAction(scanReaders));
-element('reader').addEventListener('change', render);
 element('connect-button').addEventListener('click', () => runAction(state.connected ? disconnectCard : connectCard));
 element('refresh-card').addEventListener('click', () => runAction(() => refreshCard()));
 element('read-protected').addEventListener('click', () => runAction(async () => {
@@ -455,7 +445,7 @@ async function initialize() {
       notice('Đã khôi phục kết nối của tab này.');
     } catch (error) {
       if (error.code !== 'BRIDGE_SESSION_MISMATCH') throw error;
-      if (element('reader').value) await connectCard();
+      if (oracleReader) await connectCard();
     }
   });
 }

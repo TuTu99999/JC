@@ -1,0 +1,488 @@
+{
+  "projects": [
+    {
+      "id": "preview-project",
+      "name": "Atlas Mobile"
+    }
+  ],
+  "users": [
+    {
+      "id": "preview-admin",
+      "username": "preview",
+      "active": true,
+      "is_admin": true
+    },
+    {
+      "id": "preview-author",
+      "username": "developer",
+      "active": true,
+      "is_admin": false
+    },
+    {
+      "id": "preview-reviewer",
+      "username": "reviewer",
+      "active": true,
+      "is_admin": false
+    },
+    {
+      "id": "preview-reviewer-two",
+      "username": "reviewer2",
+      "active": true,
+      "is_admin": false
+    }
+  ],
+  "members": [
+    {
+      "id": "preview-admin",
+      "username": "preview",
+      "display_name": "Nguyễn Minh Anh",
+      "roles": [
+        "DEVELOPER",
+        "APPROVER"
+      ]
+    },
+    {
+      "id": "preview-author",
+      "username": "developer",
+      "display_name": "Trần Hoàng Nam",
+      "roles": [
+        "DEVELOPER"
+      ]
+    },
+    {
+      "id": "preview-reviewer",
+      "username": "reviewer",
+      "display_name": "Lê Thanh Mai",
+      "roles": [
+        "APPROVER"
+      ]
+    },
+    {
+      "id": "preview-reviewer-two",
+      "username": "reviewer2",
+      "display_name": "Phạm Hải Linh",
+      "roles": [
+        "APPROVER"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "preview-apk-1",
+      "project_id": "preview-project",
+      "package_name": "com.atlas.mobile",
+      "version_name": "1.0.0",
+      "version_code": "1",
+      "sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+      "certificate_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "size": 1048576,
+      "permissions": [
+        "android.permission.INTERNET"
+      ],
+      "min_sdk": 26,
+      "target_sdk": 37,
+      "uploaded_by": "preview-author",
+      "created_at": 1796072400
+    },
+    {
+      "id": "preview-apk-2",
+      "project_id": "preview-project",
+      "package_name": "com.atlas.mobile",
+      "version_name": "1.1.0",
+      "version_code": "2",
+      "sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+      "certificate_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "size": 2097152,
+      "permissions": [
+        "android.permission.INTERNET",
+        "android.permission.POST_NOTIFICATIONS"
+      ],
+      "min_sdk": 26,
+      "target_sdk": 37,
+      "uploaded_by": "preview-author",
+      "created_at": 1796076000
+    }
+  ],
+  "requests": [
+    {
+      "id": "preview-release-1",
+      "release_id": "RP-DEMO-001",
+      "project_id": "preview-project",
+      "artifact_id": "preview-apk-2",
+      "environment_id": "preview-production",
+      "device_id": "preview-device",
+      "requester_id": "preview-admin",
+      "approver_ids": [
+        "preview-reviewer",
+        "preview-reviewer-two"
+      ],
+      "reason": "Cập nhật giao diện và cải thiện độ ổn định.",
+      "action": "RELEASE",
+      "status": "DRAFT",
+      "revision": 1,
+      "signed_approver_ids": [],
+      "approval_round_invalidated": false,
+      "target_deployment_id": null,
+      "base_deployment_id": "preview-job-old",
+      "created_at": 1796079600,
+      "approval_group": {
+        "id": "preview-group-1",
+        "required_count": 2,
+        "signed_count": 0,
+        "status": "PENDING",
+        "effective": false
+      }
+    },
+    {
+      "id": "preview-release-2",
+      "release_id": "RP-DEMO-002",
+      "project_id": "preview-project",
+      "artifact_id": "preview-apk-2",
+      "environment_id": "preview-production",
+      "device_id": "preview-device",
+      "requester_id": "preview-author",
+      "approver_ids": [
+        "preview-admin",
+        "preview-reviewer"
+      ],
+      "reason": "Cập nhật giao diện và cải thiện độ ổn định.",
+      "action": "RELEASE",
+      "status": "PARTIALLY_APPROVED",
+      "revision": 1,
+      "signed_approver_ids": [
+        "preview-reviewer"
+      ],
+      "approval_round_invalidated": false,
+      "target_deployment_id": null,
+      "base_deployment_id": "preview-job-old",
+      "created_at": 1796076000,
+      "approval_group": {
+        "id": "preview-group-2",
+        "required_count": 2,
+        "signed_count": 1,
+        "status": "PARTIALLY_APPROVED",
+        "effective": false
+      }
+    },
+    {
+      "id": "preview-release-3",
+      "release_id": "RP-DEMO-003",
+      "project_id": "preview-project",
+      "artifact_id": "preview-apk-2",
+      "environment_id": "preview-production",
+      "device_id": "preview-device",
+      "requester_id": "preview-author",
+      "approver_ids": [
+        "preview-admin",
+        "preview-reviewer"
+      ],
+      "reason": "Cập nhật giao diện và cải thiện độ ổn định.",
+      "action": "RELEASE",
+      "status": "APPROVED",
+      "revision": 1,
+      "signed_approver_ids": [
+        "preview-admin",
+        "preview-reviewer"
+      ],
+      "approval_round_invalidated": false,
+      "target_deployment_id": null,
+      "base_deployment_id": "preview-job-old",
+      "created_at": 1796072400,
+      "approval_group": {
+        "id": "preview-group-3",
+        "required_count": 2,
+        "signed_count": 2,
+        "status": "APPROVED",
+        "effective": true
+      }
+    },
+    {
+      "id": "preview-release-4",
+      "release_id": "RP-DEMO-004",
+      "project_id": "preview-project",
+      "artifact_id": "preview-apk-1",
+      "environment_id": "preview-production",
+      "device_id": "preview-device",
+      "requester_id": "preview-author",
+      "approver_ids": [
+        "preview-admin",
+        "preview-reviewer"
+      ],
+      "reason": "Cập nhật giao diện và cải thiện độ ổn định.",
+      "action": "RELEASE",
+      "status": "APPROVED",
+      "revision": 1,
+      "signed_approver_ids": [
+        "preview-admin",
+        "preview-reviewer"
+      ],
+      "approval_round_invalidated": false,
+      "target_deployment_id": null,
+      "base_deployment_id": null,
+      "created_at": 1796068800,
+      "approval_group": {
+        "id": "preview-group-4",
+        "required_count": 2,
+        "signed_count": 2,
+        "status": "APPROVED",
+        "effective": true
+      }
+    }
+  ],
+  "cards": [
+    {
+      "id": "preview-card",
+      "owner_id": "preview-admin",
+      "status": "ACTIVE",
+      "version": 1,
+      "revoked_at": null,
+      "revoked_reason": null,
+      "revocation_synced_to_card_at": null,
+      "key_version": 1,
+      "fingerprint": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "key_validity_days": 365,
+      "pin_validity_days": 180,
+      "key_status": "VALID",
+      "pin_status": "VALID",
+      "key_expires_at": 4102444800,
+      "pin_expires_at": 4102444800,
+      "pin_changed_at": 1795996800,
+      "last_sign_counter": "12"
+    }
+  ],
+  "approvals": [
+    {
+      "id": "preview-approval-preview-release-2-0",
+      "request_id": "preview-release-2",
+      "revision": 1,
+      "approver_id": "preview-reviewer",
+      "card_id": "preview-reviewer-card",
+      "key_version": 1,
+      "descriptor_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "sign_counter": "8",
+      "signature_hex": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "status": "ISSUED",
+      "issued_at": 1796081400,
+      "expires_at": 4102444800,
+      "revoked_reason": null,
+      "revoked_by": null,
+      "effective": true,
+      "effective_reasons": []
+    },
+    {
+      "id": "preview-approval-preview-release-3-0",
+      "request_id": "preview-release-3",
+      "revision": 1,
+      "approver_id": "preview-admin",
+      "card_id": "preview-card",
+      "key_version": 1,
+      "descriptor_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "sign_counter": "8",
+      "signature_hex": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "status": "ISSUED",
+      "issued_at": 1796081400,
+      "expires_at": 4102444800,
+      "revoked_reason": null,
+      "revoked_by": null,
+      "effective": true,
+      "effective_reasons": []
+    },
+    {
+      "id": "preview-approval-preview-release-3-1",
+      "request_id": "preview-release-3",
+      "revision": 1,
+      "approver_id": "preview-reviewer",
+      "card_id": "preview-reviewer-card",
+      "key_version": 1,
+      "descriptor_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "sign_counter": "9",
+      "signature_hex": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "status": "ISSUED",
+      "issued_at": 1796081400,
+      "expires_at": 4102444800,
+      "revoked_reason": null,
+      "revoked_by": null,
+      "effective": true,
+      "effective_reasons": []
+    },
+    {
+      "id": "preview-approval-preview-release-4-0",
+      "request_id": "preview-release-4",
+      "revision": 1,
+      "approver_id": "preview-admin",
+      "card_id": "preview-card",
+      "key_version": 1,
+      "descriptor_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "sign_counter": "8",
+      "signature_hex": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "status": "ISSUED",
+      "issued_at": 1796081400,
+      "expires_at": 4102444800,
+      "revoked_reason": null,
+      "revoked_by": null,
+      "effective": true,
+      "effective_reasons": []
+    },
+    {
+      "id": "preview-approval-preview-release-4-1",
+      "request_id": "preview-release-4",
+      "revision": 1,
+      "approver_id": "preview-reviewer",
+      "card_id": "preview-reviewer-card",
+      "key_version": 1,
+      "descriptor_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "sign_counter": "9",
+      "signature_hex": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "status": "ISSUED",
+      "issued_at": 1796081400,
+      "expires_at": 4102444800,
+      "revoked_reason": null,
+      "revoked_by": null,
+      "effective": true,
+      "effective_reasons": []
+    }
+  ],
+  "deployments": [
+    {
+      "id": "preview-job-current",
+      "request_id": "preview-release-3",
+      "approval_id": null,
+      "approval_group_id": "preview-group-3",
+      "device_id": "preview-device",
+      "runner_id": "preview-runner",
+      "prepared_by": "preview-admin",
+      "status": "SUCCEEDED",
+      "installed_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+      "observed_version_code": "2",
+      "prepared_at": 1796082540,
+      "started_at": 1796082570,
+      "finished_at": 1796082600,
+      "reason": null
+    },
+    {
+      "id": "preview-job-old",
+      "request_id": "preview-release-4",
+      "approval_id": null,
+      "approval_group_id": "preview-group-4",
+      "device_id": "preview-device",
+      "runner_id": "preview-runner",
+      "prepared_by": "preview-admin",
+      "status": "SUCCEEDED",
+      "installed_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+      "observed_version_code": "1",
+      "prepared_at": 1795996740,
+      "started_at": 1795996770,
+      "finished_at": 1795996800,
+      "reason": null
+    }
+  ],
+  "quota": {
+    "card_id": "preview-card",
+    "balance": "25",
+    "as_of": 1796083200,
+    "pending_transactions": 0,
+    "sync_status": "SYNCED"
+  },
+  "grants": [
+    {
+      "id": "preview-grant",
+      "card_id": "preview-card",
+      "owner_id": "preview-admin",
+      "granted_by": "preview-admin",
+      "amount": "10",
+      "reason": "Hạn mức phê duyệt tháng này",
+      "claim_expires_at": 4102444800,
+      "created_at": 1795996800,
+      "accepted_at": null,
+      "status": "PENDING_ACCEPTANCE",
+      "version": 1,
+      "operation_id": null
+    }
+  ],
+  "transactions": [
+    {
+      "transaction_id": "preview-transaction",
+      "type": "GRANT_RECEIVED",
+      "card_id": "preview-card",
+      "owner_id": "preview-admin",
+      "granted_by": "preview-admin",
+      "project_id": "preview-project",
+      "request_id": null,
+      "revision": null,
+      "decision": null,
+      "delta": "25",
+      "grant_id": null,
+      "operation_id": "preview-quota-operation",
+      "key_version": 1,
+      "sign_counter": "7",
+      "created_at": 1795996800,
+      "status": "RECONCILED",
+      "descriptor_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "signature_hex": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "balance_before": "0",
+      "balance_after": "25"
+    }
+  ],
+  "receipts": [
+    {
+      "id": "preview-receipt",
+      "card_id": "preview-card",
+      "key_version": 1,
+      "descriptor_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "sign_counter": "10",
+      "signature_hex": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "archived_at": 1796081400
+    }
+  ],
+  "profile": {
+    "display_name": "Nguyễn Minh Anh",
+    "employee_code": "NV-DEMO-001",
+    "email": "preview@example.invalid",
+    "department": "Phát triển phần mềm",
+    "job_title": "Người duyệt phát hành",
+    "card_id": "preview-card",
+    "card_status": "ACTIVE",
+    "profile_version": 1,
+    "synced_at": 1796083200,
+    "photo_sha256": null,
+    "photo_content_type": null
+  },
+  "environments": [
+    {
+      "id": "preview-production",
+      "project_id": "preview-project",
+      "name": "Production"
+    }
+  ],
+  "devices": [
+    {
+      "id": "preview-device",
+      "environment_id": "preview-production",
+      "runner_id": "preview-runner",
+      "name": "Pixel 7",
+      "serial": "emulator-5554"
+    }
+  ],
+  "runners": [
+    {
+      "id": "preview-runner",
+      "name": "Runner máy phát triển",
+      "active": true,
+      "version": 1,
+      "created_at": 1795996800,
+      "last_seen_at": 1796083200
+    }
+  ],
+  "audit": [
+    {
+      "id": "preview-audit",
+      "actor": "preview",
+      "action": "release.submit",
+      "entity_type": "release_request",
+      "entity_id": "preview-release-2",
+      "project_id": "preview-project",
+      "correlation_id": "preview-correlation",
+      "created_at": 1796079600
+    }
+  ]
+}

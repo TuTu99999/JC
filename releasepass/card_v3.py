@@ -52,7 +52,7 @@ def decode_profile(raw):
 def card_grant(info, nonce, ins, payload, now, *, flags=15):
     if ins not in GUARDED_COMMANDS or len(nonce) != 32:
         raise ValueError('Invalid operation')
-    return (v2.CARD_GRANT_DOMAIN + v2.uid(info['card_id']) + v2.uid(info['user_id'])
+    return (v2.CARD_GRANT_DOMAIN + v2.card_uid(info['card_id']) + v2.uid(info['user_id'])
             + int(info['key_version']).to_bytes(2, 'big') + nonce + bytes([ins, flags])
             + hashlib.sha256(payload).digest() + struct.pack('>QQQ', now, now+3600, now+3600))
 
@@ -91,14 +91,14 @@ def decode_descriptor(raw):
 def decision_ticket(raw, expected_counter, issued, expires):
     d = decode_descriptor(raw)
     return (DECISION_TICKET_DOMAIN + hashlib.sha256(raw).digest() + v2.uid(d['challenge_id'])
-            + v2.uid(d['card_id']) + d['key_version'].to_bytes(2, 'big')
+            + v2.card_uid(d['card_id']) + d['key_version'].to_bytes(2, 'big')
             + struct.pack('>QQQ', expected_counter, issued, expires))
 
 
 def quota_ticket(info, grant_id, sequence, amount, balance, nonce, issued, expires, *, admin_id, operation_id):
     if len(nonce) != 32 or not 0 < amount <= 0xffffffffffffffff or sequence <= 0:
         raise ValueError('Invalid quota grant')
-    return (QUOTA_GRANT_DOMAIN + v2.uid(grant_id) + v2.uid(info['card_id']) + v2.uid(info['user_id'])
+    return (QUOTA_GRANT_DOMAIN + v2.uid(grant_id) + v2.card_uid(info['card_id']) + v2.uid(info['user_id'])
             + int(info['key_version']).to_bytes(2, 'big')
             + struct.pack('>QQQ', sequence, amount, balance) + nonce + struct.pack('>QQ', issued, expires)
             + v2.uid(admin_id) + v2.uid(operation_id))
@@ -122,7 +122,7 @@ def receipt(raw):
         message = domain+body+raw[end:end+24]
         import uuid
         p=body[len(QUOTA_GRANT_DOMAIN):]
-        details={'grant_id':str(uuid.UUID(bytes=p[:16])), 'card_id':str(uuid.UUID(bytes=p[16:32])),
+        details={'grant_id':str(uuid.UUID(bytes=p[:16])), 'card_id':v2.decode_card_id(p[16:32]),
                  'owner_id':str(uuid.UUID(bytes=p[32:48])), 'key_version':int.from_bytes(p[48:50],'big'),
                  'grant_sequence':int.from_bytes(p[50:58],'big'), 'amount':int.from_bytes(p[58:66],'big'),
                  'admin_id':str(uuid.UUID(bytes=p[122:138])), 'operation_id':str(uuid.UUID(bytes=p[138:154]))}

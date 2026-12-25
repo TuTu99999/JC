@@ -23,10 +23,11 @@ def build(toolchain='oracle', output_dir=None, source_dir=None):
     classes.mkdir(parents=True,exist_ok=True); generated.mkdir(parents=True,exist_ok=True)
     anchor=serialization.load_pem_private_key((ROOT/'data/backend-key.pem').read_bytes(),password=None).public_key()
     (generated/'TrustAnchor.java').write_text('package releasepass.card; final class TrustAnchor{'+arr('PUBLIC_KEY',wire.public_point(anchor))+'}',encoding='ascii')
-    domains={'ENROLL':wire.ENROLL_DOMAIN,'PROOF':wire.PROOF_DOMAIN,'AUTH':wire.AUTH_DOMAIN,
+    domains={'PIN_UNLOCK':b'RP/PIN-UNLOCK/v1\0','PIN_UNLOCK_REQUEST':b'RP/PIN-UNLOCK-REQUEST/v1\0','PIN_UNLOCK_PROOF':b'RP/PIN-UNLOCK-PROOF/v1\0','PIN_UNLOCK_SUPPORT':b'RP/PIN-UNLOCK-SUPPORT/v1\0','RECOVERY_WRAP':b'RP/RECOVERY-WRAP/v1','RECOVERY_PUBLIC':b'RP/RECOVERY-PUBLIC/v1\0','RECOVERY_SET':b'RP/RECOVERY-SET/v1\0','RESET':b'RP/PIN-RESET/v2\0', 'RESET_REQUEST':b'RP/PIN-RESET-REQUEST/v1\0', 'RESET_PROOF':b'RP/PIN-RESET-PROOF/v1\0', 'RECOVERY_ENC':b'RP/RECOVERY-ENC/v1\0', 'RECOVERY_MAC':b'RP/RECOVERY-MAC/v1\0', 'ENROLL':wire.ENROLL_DOMAIN,'PROOF':wire.PROOF_DOMAIN,'AUTH':wire.AUTH_DOMAIN,
         'AUTH_PROOF':wire.AUTH_PROOF_DOMAIN, 'DECISION':wire.DECISION_DOMAIN,
         'CHALLENGE':wire.CHALLENGE_DOMAIN, 'CARD_SIGNATURE':wire.SIGNATURE_DOMAIN,
         'KDF_ENC':wire.KDF_ENC_DOMAIN, 'KDF_MAC':wire.KDF_MAC_DOMAIN,
+        'KEK_ENC':b'RP/PIN-KEK-ENC/v1\0', 'KEK_MAC':b'RP/PIN-KEK-MAC/v1\0',
         'ROTATE':wire.ROTATE_DOMAIN, 'ROTATE_OLD':wire.ROTATE_OLD_DOMAIN, 'ROTATE_NEW':wire.ROTATE_NEW_DOMAIN,
         'PIN_STATE':wire.PIN_STATE_DOMAIN,'PIN_STATE_PROOF':wire.PIN_STATE_PROOF_DOMAIN,
         'PIN_HISTORY':wire.PIN_HISTORY_DOMAIN, 'CARD_GRANT':wire.CARD_GRANT_DOMAIN, 'ARCHIVE':wire.ARCHIVE_DOMAIN,

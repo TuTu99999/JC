@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+    <com.google.android.material.progressindicator.LinearProgressIndicator android:id="@+id/account_loading" android:layout_width="match_parent" android:layout_height="wrap_content" android:indeterminate="true" android:visibility="gone" />
+    <TextView android:id="@+id/account_error" style="@style/Text.ReleasePass.Small" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/rp_red" android:accessibilityLiveRegion="polite" android:visibility="gone" />
+    <TextView android:id="@+id/account_message" style="@style/Text.ReleasePass.Small" android:layout_width="match_parent" android:layout_height="wrap_content" android:visibility="gone" android:accessibilityLiveRegion="polite" />
+    <com.google.android.material.button.MaterialButton android:id="@+id/account_refresh" style="@style/Widget.ReleasePass.Button.Secondary" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/live_reload" />
+    <com.google.android.material.button.MaterialButton android:id="@+id/account_retry" style="@style/Widget.ReleasePass.Button.Secondary" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/live_retry_operation" android:visibility="gone" />
+    <com.google.android.material.button.MaterialButton android:id="@+id/account_recovery" style="@style/Widget.ReleasePass.Button.Secondary" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/account_recovery_title" android:visibility="gone" />
+<com.google.android.material.button.MaterialButton android:id="@+id/account_help" style="@style/Widget.ReleasePass.Button.Text" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/modal_help" android:visibility="gone"/>
+</LinearLayout>

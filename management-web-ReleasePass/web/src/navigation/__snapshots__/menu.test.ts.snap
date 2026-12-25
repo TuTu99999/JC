@@ -1,0 +1,214 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`builds the menu for admin in project 0 1`] = `
+[
+  [
+    "Chung",
+    [
+      "/dashboard",
+    ],
+  ],
+  [
+    "Quản trị",
+    [
+      "/admin/users",
+      "/admin/projects",
+      "/admin/cards",
+      "/admin/audit",
+    ],
+  ],
+  [
+    "Cá nhân",
+    [
+      "/account",
+    ],
+  ],
+]
+`;
+
+exports[`builds the menu for admin_appr in project 0 1`] = `
+[
+  [
+    "Chung",
+    [
+      "/dashboard",
+    ],
+  ],
+  [
+    "Quản trị",
+    [
+      "/admin/users",
+      "/admin/projects",
+      "/admin/cards",
+      "/admin/audit",
+    ],
+  ],
+  [
+    "Phát hành",
+    [
+      "/approvals/inbox",
+      "/deployments",
+    ],
+  ],
+  [
+    "Thẻ cá nhân",
+    [
+      "/my-card",
+    ],
+  ],
+  [
+    "Cá nhân",
+    [
+      "/account",
+    ],
+  ],
+]
+`;
+
+exports[`builds the menu for appr1 in project 0 1`] = `
+[
+  [
+    "Phát hành",
+    [
+      "/approvals/inbox",
+      "/deployments",
+    ],
+  ],
+  [
+    "Thẻ cá nhân",
+    [
+      "/my-card",
+    ],
+  ],
+  [
+    "Tra cứu",
+    [
+      "/history",
+    ],
+  ],
+  [
+    "Cá nhân",
+    [
+      "/account",
+    ],
+  ],
+]
+`;
+
+exports[`builds the menu for dev_appr in project 0 1`] = `
+[
+  [
+    "Phát hành",
+    [
+      "/projects/00000000-0000-4000-8000-000000000101/artifacts",
+      "/projects/00000000-0000-4000-8000-000000000101/requests",
+      "/approvals/inbox",
+      "/deployments",
+    ],
+  ],
+  [
+    "Thẻ cá nhân",
+    [
+      "/my-card",
+    ],
+  ],
+  [
+    "Tra cứu",
+    [
+      "/history",
+    ],
+  ],
+  [
+    "Cá nhân",
+    [
+      "/account",
+    ],
+  ],
+]
+`;
+
+exports[`builds the menu for dev1 in project 0 1`] = `
+[
+  [
+    "Phát hành",
+    [
+      "/projects/00000000-0000-4000-8000-000000000101/artifacts",
+      "/projects/00000000-0000-4000-8000-000000000101/requests",
+    ],
+  ],
+  [
+    "Thẻ cá nhân",
+    [
+      "/my-card",
+    ],
+  ],
+  [
+    "Cá nhân",
+    [
+      "/account",
+    ],
+  ],
+]
+`;
+
+exports[`builds the menu for multi1 in project 0 1`] = `
+[
+  [
+    "Phát hành",
+    [
+      "/projects/00000000-0000-4000-8000-000000000101/artifacts",
+      "/projects/00000000-0000-4000-8000-000000000101/requests",
+      "/approvals/inbox",
+    ],
+  ],
+  [
+    "Thẻ cá nhân",
+    [
+      "/my-card",
+    ],
+  ],
+  [
+    "Tra cứu",
+    [
+      "/history",
+      "/deployments",
+    ],
+  ],
+  [
+    "Cá nhân",
+    [
+      "/account",
+    ],
+  ],
+]
+`;
+
+exports[`builds the menu for multi1 in project 1 1`] = `
+[
+  [
+    "Phát hành",
+    [
+      "/approvals/inbox",
+      "/deployments",
+    ],
+  ],
+  [
+    "Thẻ cá nhân",
+    [
+      "/my-card",
+    ],
+  ],
+  [
+    "Tra cứu",
+    [
+      "/history",
+    ],
+  ],
+  [
+    "Cá nhân",
+    [
+      "/account",
+    ],
+  ],
+]
+`;

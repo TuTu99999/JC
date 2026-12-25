@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ew_initial_pin">PIN ban đầu</string>
+    <string name="ew_confirm_initial_pin">Xác nhận PIN ban đầu</string>
+</resources>

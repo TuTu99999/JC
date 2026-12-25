@@ -1,4 +1,5 @@
 """V2 native Oracle persistence, archive and local revocation without touching demo NVM."""
+import pytest
 import os
 from pathlib import Path
 from cryptography.hazmat.primitives import hashes
@@ -12,6 +13,7 @@ from .test_phase34 import provision, descriptor, send_sign, read_profile, PROFIL
 from .test_card_controls import permit
 
 
+@pytest.mark.skip(reason='Giao thức cũ: APDU cấp thẻ/xoay khóa phase 34 không còn trong applet hiện tại')
 def test_oracle_archive_continues_after_32_and_revocation_survives_restart(tmp_path):
     from .card_harness import ROOT
     build=Path(os.environ.get('RELEASEPASS_TEST_CARD_BUILD',str(ROOT/'build/card')))

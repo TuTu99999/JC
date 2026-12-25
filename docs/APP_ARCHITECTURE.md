@@ -1,5 +1,7 @@
 # Kiến trúc app Android ReleasePass
 
+> Cập nhật 06/12/2026: dùng [Kiến trúc app 3 role](APP_ARCHITECTURE_3_ROLES.md) và [ma trận quyền chung](ROLE_SPEC_3.md) để triển khai phiên bản mới. Nội dung 5 role dưới đây là thiết kế trước đó. Backend/bridge đã chuyển quyền; tài liệu app mới dành cho nhóm Android triển khai, chưa sửa mã nguồn APK.
+
 Ngày cập nhật: 26/11/2026. Đối tượng: nhóm xây dựng app và tích hợp Card Bridge. App mục tiêu chạy trên Android Emulator. Bản bàn giao gồm nền tảng Android Java/applet V2 hiện tại và yêu cầu mở rộng tại mục 12–17: hồ sơ có chức vụ/ảnh, hạn mức ký duyệt, so sánh APK, kiểm chứng chữ ký/hash, duyệt hai người và khóa phát hành theo dự án.
 
 **Cập nhật demo V3:** thẻ demo và phần backend/bridge/runner tối thiểu đã nâng cấp cho luồng một người duyệt, hạn mức/ledger, chức vụ và ảnh trên thẻ. Giao diện chưa thay đổi. Các bảng đề xuất bên dưới vẫn là yêu cầu cho sản phẩm, không tự coi duyệt đôi/so sánh permission/freeze đã có. API demo V3 đã triển khai và các khác biệt được liệt kê tại [CARD_V3 mục 10](CARD_V3.md#10-tích-hợp-demo-v3-đang-chạy); ưu tiên OpenAPI hiện hành khi tích hợp. Ảnh chưa đồng bộ backend.

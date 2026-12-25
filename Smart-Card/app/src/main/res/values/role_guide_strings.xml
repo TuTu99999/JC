@@ -1,0 +1,20 @@
+<resources>
+    <string name="flow_public_audience">Luồng tổng quan</string>
+    <string name="flow_current_audience">Dành cho: %1$s</string>
+    <string name="flow_choose_project_audience">Chọn dự án để xem hướng dẫn theo vai trò</string>
+    <string name="flow_choose_project_body">Chọn dự án được cấp quyền. Menu và hướng dẫn sẽ cập nhật theo vai trò của bạn trong dự án đó.</string>
+    <string name="flow_your_roles_title">Vai trò của bạn</string>
+    <string name="flow_your_roles_summary">Đây là các vai trò áp dụng cho phạm vi hiện tại. Quyền trong dự án khác không thay thế quyền của dự án đang chọn.</string>
+    <string name="flow_setup_service_body">Đăng nhập rồi thiết lập mã ghép nối trong Kết nối nâng cao khi cần dùng thẻ hoặc triển khai.</string>
+    <string name="flow_setup_account_body">Đăng nhập bằng tài khoản của bạn.</string>
+    <string name="flow_setup_member_body">Chọn dự án được cấp quyền và kiểm tra vai trò hiện tại. Nếu thiếu quyền, liên hệ quản trị viên trước khi tiếp tục.</string>
+    <string name="flow_card_title">Thẻ và hạn mức của bạn</string>
+    <string name="flow_card_summary">Chuẩn bị thẻ trước khi ký duyệt và giữ các biên nhận để đối soát.</string>
+    <string name="flow_card_1_title">Xác thực và kiểm tra PIN</string>
+    <string name="flow_card_1">Kết nối đúng thẻ, nhập PIN trong dialog xác thực. Nếu PIN cần thay đổi, mở Đổi PIN rồi kết nối lại sau khi hoàn tất.</string>
+    <string name="flow_card_2_title">Nhận khoản cấp hạn mức</string>
+    <string name="flow_card_2">Đọc dữ liệu thẻ, chọn khoản cấp còn hạn trong Thao tác thẻ và nhập PIN để nhận. Chỉ coi đã nhận sau khi máy chủ ghi nhận.</string>
+    <string name="flow_card_3_title">Lưu trữ biên nhận</string>
+    <string name="flow_card_3">Đối soát khi số dư chưa khớp. Lưu trữ biên nhận lên máy chủ trước khi giải phóng bộ nhớ thẻ; không ký lại để bù khi mất phản hồi.</string>
+    <string name="flow_card_result">Số dư trên thẻ và máy chủ cần khớp trước khi tiếp tục ký duyệt.</string>
+</resources>

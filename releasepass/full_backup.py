@@ -205,7 +205,7 @@ def selected_files():
     for name in ('releasepass', 'scripts', 'docs', 'tests', 'card', 'android-demo', 'simulator-demo',
                  'build/card', 'tools/OracleJCDK26'):
         add_tree(ROOT / name)
-    for name in ('artifacts', 'fixtures', 'runner', 'oracle', 'oracle-card', 'postgres', 'android-demo', 'card-controls-recovery'):
+    for name in ('artifacts', 'fixtures', 'runner', 'oracle', 'oracle-card', 'oracle-cards', 'postgres', 'android-demo', 'card-controls-recovery'):
         add_tree(DATA / name)
     for file in DATA.iterdir():
         if file.is_file() and not file.name.startswith(('full-backup-', 'backup-last-', 'backup-schema-')):

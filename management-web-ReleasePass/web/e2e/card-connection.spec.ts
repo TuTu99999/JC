@@ -1,0 +1,40 @@
+import { signOut } from './sign-out'
+import { expect, test, type Page } from '@playwright/test'
+
+const nav = (page: Page, name: string) => page.getByRole('navigation', { name: 'Điều hướng chính' }).getByRole('link', { name, exact: true })
+async function login(page: Page, username: string) {
+  await page.getByLabel('Tên đăng nhập').fill(username)
+  await page.getByLabel('Mật khẩu', { exact: true }).fill('releasepass-demo')
+  await page.getByRole('button', { name: 'Đăng nhập', exact: true }).click()
+  await expect(page.getByRole('heading', { name: 'Hàng chờ duyệt', exact: true })).toBeVisible()
+}
+
+test('connection survives tabs and routes, ends on explicit disconnect and does not leak to another login', async ({ page }) => {
+  await page.goto('/login')
+  await login(page, 'appr1')
+  await nav(page, 'Thẻ của tôi').click()
+  await page.getByRole('button', { name: 'Kết nối thẻ', exact: true }).click()
+  await expect(page.getByText('Đã nhận diện thẻ của bạn', { exact: true })).toBeVisible()
+  await expect(page.locator('iframe[src*="/frame/connect?"]')).toHaveCount(0)
+  await expect(page.getByRole('button', { name: 'Ẩn bảng thao tác' })).toHaveCount(0)
+  await expect(page.getByRole('button', { name: 'Ngắt kết nối', exact: true })).toHaveCount(1)
+  await page.getByRole('tab', { name: 'Hồ sơ', exact: true }).click()
+  await page.getByRole('tab', { name: 'PIN & bảo mật', exact: true }).click()
+  await page.getByRole('link', { name: /^Đổi PIN/ }).click()
+  const pin = page.frameLocator('iframe[src*="/frame/change-pin?"]')
+  await expect(pin.getByRole('button', { name: 'Mô phỏng đổi PIN', exact: true })).toBeEnabled()
+  await expect(pin.getByRole('button', { name: 'Kết nối thẻ', exact: true })).toHaveCount(0)
+  await nav(page, 'Lịch sử').click()
+  await nav(page, 'Thẻ của tôi').click()
+  await expect(page.getByText('Đã nhận diện thẻ của bạn', { exact: true })).toBeVisible()
+  await page.getByRole('button', { name: 'Ngắt kết nối', exact: true }).click()
+  await expect(page.getByText('Chưa kết nối thẻ trong phiên này', { exact: true })).toBeVisible()
+  await page.getByRole('tab', { name: 'PIN & bảo mật', exact: true }).click()
+  await page.getByRole('link', { name: /^Đổi PIN/ }).click()
+  await expect(pin.getByText('Chưa kết nối thẻ. Về Thẻ của tôi để kết nối trước khi đổi PIN.')).toBeVisible()
+  await expect(pin.getByRole('button', { name: 'Mô phỏng đổi PIN', exact: true })).toBeDisabled()
+  await signOut(page)
+  await login(page, 'appr2')
+  await nav(page, 'Thẻ của tôi').click()
+  await expect(page.getByText('Chưa kết nối thẻ trong phiên này', { exact: true })).toBeVisible()
+})

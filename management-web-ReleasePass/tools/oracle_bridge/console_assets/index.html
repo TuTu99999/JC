@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ReleasePass · Thao tác thẻ</title>
+  <link rel="stylesheet" href="/card-console/console.css">
+  <link rel="stylesheet" href="/card-console/pin-input.css">
+  <script src="/card-console/pin-input.js" defer></script>
+  <script src="/card-console/console.js" defer></script>
+</head>
+<body>
+  <header class="top"><div><span class="eyebrow">RELEASEPASS · ORACLE JAVA CARD</span>
+    <h1>Thao tác thẻ thông minh</h1><p>Kết nối, xác thực PIN và lưu thông tin trực tiếp trên thẻ.</p></div>
+    <div><a href="http://127.0.0.1:5173/my-card" target="_blank" rel="noopener noreferrer">Về web quản lý ↗</a>
+      <button id="logout" hidden>Đăng xuất</button></div></header>
+  <main>
+    <p id="message" role="status" aria-live="polite">Đăng nhập bằng tài khoản Approver để bắt đầu.</p>
+    <section id="login-panel" class="panel narrow">
+      <h2>Đăng nhập ứng dụng thẻ</h2><p>Approver thao tác thẻ của mình. Admin chỉ cấp PIN/thẻ mới.</p>
+      <form id="login-form">
+        <label>Tài khoản<input id="username" name="username" autocomplete="username" required></label>
+        <label>Mật khẩu<input id="password" type="password" autocomplete="current-password" required></label>
+        <button type="submit" class="primary">Đăng nhập</button>
+      </form>
+    </section>
+    <div id="workspace" hidden>
+      <p class="identity"><strong id="account"></strong> <span id="provider"></span></p>
+      <div id="connection-grid" class="grid">
+        <section id="reader-panel" class="panel">
+          <h2>1. Kết nối thẻ</h2>
+          <div class="actions"><button id="refresh-readers">Tìm đầu đọc</button>
+            <button id="connect" class="primary">Kết nối</button><button id="disconnect">Ngắt kết nối</button>
+            <button id="read-status">Đọc trạng thái</button></div>
+          <dl><dt>Trạng thái</dt><dd id="card-status">Chưa kết nối</dd>
+            <dt>Chủ thẻ</dt><dd id="card-owner">Kết nối thẻ để đọc danh tính.</dd>
+            <dt>Card ID</dt><dd id="card-id">—</dd><dt>Phiên bản khóa</dt><dd id="key-version">—</dd>
+            <dt>Số lần thử PIN còn lại</dt><dd id="tries">—</dd></dl>
+          <div id="owner-tools">
+            <h2>2. Xác thực PIN</h2>
+            <form id="pin-form"><label>PIN hiện tại<input id="pin" type="password" inputmode="numeric"
+              pattern="[0-9]{6}" minlength="6" maxlength="6" autocomplete="off" required></label>
+              <button type="submit" id="verify" class="primary">Xác thực PIN</button></form>
+            <p id="verified">Chưa xác thực thẻ.</p>
+          </div>
+        </section>
+        <section id="profile-panel" class="panel">
+          <h2>3. Đọc và lưu hồ sơ</h2><p id="profile-source">Xác thực PIN rồi đọc bản đang lưu trên thẻ.</p>
+          <button id="read-profile">Đọc hồ sơ từ thẻ</button>
+          <form id="profile-form">
+            <label>Mã nhân viên<input id="employee-code" readonly></label>
+            <label>Họ tên<input id="display-name" maxlength="128" readonly></label>
+            <div class="two"><label>Đơn vị<input id="department" maxlength="128" readonly></label>
+              <label>Chức vụ<input id="job-title" maxlength="128" readonly></label></div>
+            <label>Email<input id="email" type="email" maxlength="128"></label>
+            <p>Họ tên, mã nhân viên, đơn vị, chức vụ và ảnh do Admin quản lý. Chủ thẻ chỉ tự cập nhật email.</p>
+            <div class="actions"><button type="submit" id="save-profile" class="primary">Lưu email lên thẻ</button>
+              <button type="button" id="sync-profile">Đồng bộ hồ sơ lên web</button></div>
+          </form>
+          <p>Mã nhân viên gắn với danh tính thẻ và không được sửa.</p>
+        </section>
+      </div>
+      <div id="approver-panels">
+        <section class="panel" data-card-only><h2>Ảnh hồ sơ và biên nhận</h2>
+          <div class="actions"><button id="read-photo">Đọc ảnh từ thẻ</button>
+            <button id="archive">Lưu biên nhận lên hệ thống và giải phóng thẻ</button></div>
+          <img id="photo" alt="Ảnh đọc từ thẻ" width="96" height="96" hidden>
+          <p>Ảnh do Admin thêm hoặc thay sau khi chủ thẻ xác nhận PIN. Chủ thẻ được đọc ảnh từ thẻ.</p>
+        </section>
+        <div class="grid">
+          <section id="pin-panel" class="panel" hidden><h2>Đổi PIN</h2>
+            <p>PIN mới phải đúng 6 chữ số; không trùng PIN hiện tại hoặc lần đổi liền trước.</p>
+            <p id="pin-ready" role="status" aria-live="polite">Kết nối đúng thẻ của bạn trước khi đổi PIN.</p>
+            <form id="change-form">
+              <label>PIN cũ<input id="old-pin" type="password" inputmode="numeric" pattern="[0-9]{6}"
+                minlength="6" maxlength="6" autocomplete="off" required></label>
+              <div class="two"><label>PIN mới · 6 chữ số<input id="new-pin" type="password" inputmode="numeric" pattern="[0-9]{6}"
+                minlength="6" maxlength="6" autocomplete="off" required></label>
+                <label>Nhập lại PIN mới<input id="confirm-pin" type="password" inputmode="numeric" pattern="[0-9]{6}"
+                minlength="6" maxlength="6" autocomplete="off" required></label></div>
+              <button type="submit" id="change-pin" class="primary">Đổi PIN trên thẻ</button>
+              <p id="pin-feedback" class="form-feedback" role="status" aria-live="polite" hidden></p>
+            </form><p>Đổi PIN thành công sẽ kết thúc phiên; kết nối lại và dùng PIN mới.</p>
+          </section>
+
+        </div>
+        <section class="panel" data-card-only data-approval-only><h2>Ký duyệt yêu cầu phát hành</h2>
+          <form id="request-form" class="actions"><label>Mã yêu cầu<input id="request-id" required></label>
+            <button type="submit" id="load-request">Xem yêu cầu và so sánh APK</button></form>
+          <pre id="request-preview">Chưa chọn yêu cầu.</pre>
+          <label class="check"><input id="comparison-ack" type="checkbox"> Tôi đã kiểm tra bản APK và thông tin so sánh.</label>
+          <button id="prepare-sign">Lấy bản mô tả cần ký</button>
+          <p id="signing-feedback" class="form-feedback" role="status" aria-live="polite" hidden></p>
+          <pre id="descriptor">Chưa có bản mô tả ký.</pre>
+          <form id="sign-form"><label class="check"><input id="sign-ack" type="checkbox" required> Tôi xác nhận ký đúng bản mô tả trên.</label>
+            <label>PIN để ký duyệt<input id="sign-pin" type="password" inputmode="numeric" pattern="[0-9]{6}"
+              minlength="6" maxlength="6" autocomplete="off" required></label>
+            <button type="submit" id="sign" class="primary">Ký duyệt bằng thẻ Oracle</button></form>
+        </section>
+        <section class="panel" data-card-only data-approval-only><h2>Hủy lượt duyệt bằng chữ ký thẻ</h2>
+          <form id="revoke-prepare-form"><label>Mã lượt duyệt<input id="approval-id" required></label>
+            <label>Lý do hủy<input id="revoke-reason" required maxlength="1000"></label>
+            <button id="prepare-revoke" type="submit">Xem bản mô tả hủy duyệt</button></form>
+          <pre id="revoke-descriptor">Chưa chọn lượt duyệt.</pre>
+          <form id="revoke-form"><label class="check"><input id="revoke-ack" type="checkbox" required> Tôi xác nhận hủy đúng lượt duyệt trên.</label>
+            <label>PIN để ký hủy<input id="revoke-pin" type="password" inputmode="numeric" pattern="[0-9]{6}"
+              minlength="6" maxlength="6" autocomplete="off" required></label>
+            <button id="revoke" type="submit">Ký hủy duyệt bằng thẻ</button></form>
+        </section>
+      </div>
+      <section id="runner-panel" class="panel" hidden><h2>Approver · Chạy triển khai lên Emulator</h2>
+        <p>Chọn lượt đã chuẩn bị bằng chính tài khoản này. Runner kiểm tra chữ ký, SHA-256 và hiệu lực lượt duyệt trước khi cài.</p>
+        <form id="job-form" class="actions"><label>Mã triển khai<input id="deployment-id" required></label>
+          <button id="load-job" type="submit">Xem lượt triển khai</button></form>
+        <pre id="job-preview">Chưa chọn lượt triển khai.</pre>
+        <label class="check"><input id="run-ack" type="checkbox"> Tôi xác nhận cài APK này lên thiết bị được chỉ định.</label>
+        <button id="run-job" class="primary">Chạy triển khai lên Emulator</button>
+        <p id="run-result" role="status"></p>
+      </section>
+      <section id="enroll-panel" class="panel" hidden><h2>Cấp thẻ mới và tạo PIN ban đầu · Admin</h2>
+        <section id="virtual-card-panel">
+          <h3>Tạo và chọn thẻ giả lập Oracle</h3>
+          <p>Mỗi thẻ có dữ liệu và khóa riêng. Tạo thẻ trống trước, chọn dùng thẻ đó rồi cấp cho người duyệt bên dưới. Thẻ cũ vẫn được giữ lại.</p>
+          <form id="create-card-form">
+            <label>Tên thẻ giả lập<input id="new-card-name" maxlength="80" required placeholder="Ví dụ: Thẻ của Tú"></label>
+            <button id="create-card" type="submit">Tạo thẻ trống</button>
+          </form>
+          <label>Thẻ đang đặt vào đầu đọc<select id="virtual-card-select"></select></label>
+          <div class="actions"><button id="refresh-cards">Tải lại danh sách thẻ</button>
+            <button id="select-card">Dùng thẻ này</button></div>
+          <p id="virtual-card-status" role="status">Đang tải danh sách thẻ…</p>
+          <p>Chọn thẻ và bấm Kết nối để đọc chủ thẻ, không cần nhập PIN. “Chưa đọc danh tính” chưa có nghĩa là thẻ trống; “Đang trong đầu đọc” chỉ là thẻ đang được chọn.</p>
+        </section>
+        <p>Chỉ thực hiện khi đầu đọc đang có thẻ chưa cá nhân hóa và chủ thẻ đã có role Approver.</p>
+        <p id="enroll-status" role="status">Kết nối một thẻ chưa cá nhân hóa để cấp thẻ mới.</p>
+        <button id="sync-control" type="button">Ghi trạng thái thu hồi vào thẻ đang kết nối</button>
+        <form id="enroll-form">
+          <label>Chủ thẻ<select id="enroll-owner" required></select></label>
+          <div class="two"><label>Họ tên chủ thẻ<input id="enroll-name" required maxlength="128"></label>
+            <label>Mã nhân viên chủ thẻ<input id="enroll-employee" required maxlength="64"></label></div>
+          <div class="two"><label>Đơn vị chủ thẻ<input id="enroll-department" maxlength="128"></label>
+            <label>Chức vụ chủ thẻ<input id="enroll-title" maxlength="128"></label></div>
+          <label>Email ban đầu<input id="enroll-email" type="email" maxlength="128"></label>
+          <label>Ảnh chủ thẻ · PNG/JPEG<input id="enroll-photo" type="file" accept="image/png,image/jpeg"></label>
+          <p>Ảnh lớn được tự động thu nhỏ và nén để lưu trên thẻ.</p>
+          <img id="enroll-photo-preview" alt="Ảnh chủ thẻ trước khi cấp" width="96" height="96" hidden>
+          <p>PIN ban đầu phải đúng 6 chữ số (0–9).</p>
+          <div class="two"><label>PIN ban đầu<input id="enroll-pin" type="password" inputmode="numeric" pattern="[0-9]{6}"
+            minlength="6" maxlength="6" autocomplete="off" required></label>
+            <label>Nhập lại PIN<input id="enroll-confirm" type="password" inputmode="numeric" pattern="[0-9]{6}"
+            minlength="6" maxlength="6" autocomplete="off" required></label></div>
+          <button id="enroll" class="primary" type="submit">Cấp thẻ và tạo PIN</button>
+          <p id="enroll-feedback" class="form-feedback" role="status" aria-live="polite" hidden></p>
+        </form>
+      </section>
+      <section id="admin-profile-panel" class="panel" hidden>
+        <h2>Admin cập nhật hồ sơ và ảnh trên thẻ đã cấp</h2>
+        <p>Chủ thẻ nhập PIN trực tiếp tại đây để cho phép đọc/ghi. PIN chỉ được xử lý trên laptop. Mỗi lần đọc/ghi sẽ ngắt kết nối thẻ khi hoàn tất.</p>
+        <form id="admin-read-form"><label>PIN chủ thẻ để đọc hồ sơ<input id="admin-read-pin" type="password" inputmode="numeric" pattern="[0-9]{6}" minlength="6" maxlength="6" autocomplete="off" required></label>
+          <button id="admin-read" type="submit">Xác thực chủ thẻ và đọc hồ sơ</button></form>
+        <form id="admin-profile-form">
+          <label>Mã nhân viên trên thẻ<input id="admin-employee" readonly></label>
+          <label>Họ tên trên thẻ<input id="admin-name" required maxlength="128"></label>
+          <div class="two"><label>Đơn vị trên thẻ<input id="admin-department" maxlength="128"></label>
+            <label>Chức vụ trên thẻ<input id="admin-title" maxlength="128"></label></div>
+          <label>Email trên thẻ<input id="admin-email" type="email" maxlength="128"></label>
+          <label>Ảnh mới · PNG/JPEG<input id="admin-photo" type="file" accept="image/png,image/jpeg"></label>
+          <p>Ảnh lớn được tự động thu nhỏ và nén để lưu trên thẻ.</p>
+          <img id="admin-photo-preview" alt="Ảnh hồ sơ đang xem hoặc ảnh mới" width="96" height="96" hidden>
+          <label>Lý do cập nhật<input id="admin-reason" required maxlength="500"></label>
+          <label>PIN chủ thẻ xác nhận ghi thay đổi<input id="admin-write-pin" type="password" inputmode="numeric" pattern="[0-9]{6}" minlength="6" maxlength="6" autocomplete="off" required></label>
+          <button id="admin-save" type="submit">Chủ thẻ xác nhận PIN và lưu thay đổi</button>
+        </form>
+        <p id="admin-profile-status" role="status">Kết nối thẻ đã cấp rồi xác thực chủ thẻ để đọc bản đang lưu.</p>
+        <p>Mã nhân viên là định danh cố định trên thẻ hiện tại; muốn đổi mã cần cấp lại thẻ.</p>
+      </section>
+      <section class="panel"><div class="actions"><h2>APDU của phiên thao tác này</h2>
+        <button id="clear-trace">Xóa khỏi màn hình</button></div>
+        <p>Lệnh và phản hồi thực tế qua Oracle; nội dung PIN, hồ sơ và ảnh được che.</p>
+        <div class="table-wrap"><table><thead><tr><th>Lệnh</th><th>Gửi</th><th>Nhận</th><th>Trạng thái</th></tr></thead>
+          <tbody id="trace"></tbody></table></div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

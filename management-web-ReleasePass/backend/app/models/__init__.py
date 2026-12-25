@@ -1,0 +1,15 @@
+from app.models.accounts import User as User
+from app.models.approvals import Approval as Approval
+from app.models.cards import Card as Card
+from app.models.ci import CiBuild as CiBuild
+from app.models.diagnostics import DiagnosticCase as DiagnosticCase
+from app.models.foundation import Base as Base
+from app.models.inventory import Artifact as Artifact
+from app.models.notifications import Notification as Notification
+from app.models.oracle import OracleCard as OracleCard
+from app.models.quota import QuotaGrant as QuotaGrant
+from app.models.recovery import RecoveryRequest as RecoveryRequest
+from app.models.recovery import RecoverySecret as RecoverySecret
+from app.models.release_controls import ApprovalGroup as ApprovalGroup
+from app.models.releases import ReleaseRequest as ReleaseRequest
+from app.models.submissions import DeveloperSubmission as DeveloperSubmission

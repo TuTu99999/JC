@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+    <com.google.android.material.progressindicator.LinearProgressIndicator android:id="@+id/deploy_loading" android:layout_width="match_parent" android:layout_height="wrap_content" android:indeterminate="true" android:visibility="gone" />
+    <TextView android:id="@+id/deploy_role_notice" style="@style/Text.ReleasePass.Small" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingVertical="12dp" android:text="@string/deployment_role_pending" android:visibility="gone" />
+    <TextView android:id="@+id/deploy_error" style="@style/Text.ReleasePass.Small" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/rp_red" android:accessibilityLiveRegion="polite" android:visibility="gone" />
+    <TextView android:id="@+id/deploy_pending" style="@style/Text.ReleasePass.Small" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/deploy_live_pending" android:visibility="gone" />
+    <com.google.android.material.button.MaterialButton android:id="@+id/deploy_resume" style="@style/Widget.ReleasePass.Button.Secondary" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/live_retry_operation" android:visibility="gone" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="end|center_vertical" android:orientation="horizontal">
+        <com.google.android.material.button.MaterialButton android:id="@+id/deploy_help" style="@style/Widget.ReleasePass.Button.Text" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/modal_help" app:icon="@drawable/ic_lucide_circle_help" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/deploy_refresh" style="@style/Widget.ReleasePass.Button.Text" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/live_reload" app:icon="@drawable/ic_lucide_refresh_cw" />
+    </LinearLayout>
+</LinearLayout>

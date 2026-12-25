@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@+id/nav_home" android:icon="@drawable/ic_lucide_layout_dashboard" android:title="@string/nav_home" />
+    <item android:id="@+id/nav_work" android:icon="@drawable/ic_lucide_file_check_2" android:title="@string/nav_work" />
+    <item android:id="@+id/nav_projects" android:icon="@drawable/ic_lucide_folder_kanban" android:title="@string/nav_projects" />
+    <item android:id="@+id/nav_card" android:icon="@drawable/ic_lucide_credit_card" android:title="@string/nav_card" />
+    <item android:id="@+id/nav_account" android:icon="@drawable/ic_lucide_users" android:title="@string/nav_account" />
+</menu>

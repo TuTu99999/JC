@@ -1,5 +1,7 @@
 # PostgreSQL và mã hóa dữ liệu ReleasePass
 
+> Kết nối đang dùng cho web 5173/backend 8001: **PostgreSQL 17, host 127.0.0.1, port 55433, database releasepass_original, user releasepass**. Server pgAdmin đã được cập nhật theo cấu hình này. Phần cổng 55432 bên dưới mô tả DB nguồn trước khi chuyển backend; xem [cấu hình hiện hành](../management-web-ReleasePass/docs/ORIGINAL_SYNC.md#kết-nối-pgadmin-hiện-hành).
+
 Database chính đã chuyển sang PostgreSQL 18.4 ngày 24/11/2026. Có 1.219 bản ghi ở 28 bảng tại thời điểm chuyển, được đối chiếu số lượng và SHA-256 của nội dung sau khi giải mã. Database của runner tiếp tục là SQLite cục bộ để ghi journal cài đặt.
 
 ## Kết nối trên laptop

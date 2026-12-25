@@ -1,0 +1,8 @@
+<resources>
+    <!-- Stable identifiers for workspace actions, now rendered by RecyclerView. -->
+    <item name="workspace_requests" type="id" />
+    <item name="workspace_artifacts" type="id" />
+    <item name="workspace_quota" type="id" />
+    <item name="workspace_deployments" type="id" />
+    <item name="workspace_projects" type="id" />
+</resources>

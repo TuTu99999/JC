@@ -1,0 +1,9 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><title>Trạng thái dịch vụ thẻ minh họa</title></head><body><script>
+const operation = new URLSearchParams(location.search).get('op');
+function send(kind, extra = {}) { parent.postMessage({type:'releasepass.card-service',version:1,flow:'status',operation_id:operation,kind,...extra}, location.origin); }
+function snapshot() { send('snapshot',{bridge:'online',reader:'available',reader_name:'Đầu đọc minh họa'}); }
+window.addEventListener('message', event => {
+ if(event.source === parent && event.origin === location.origin && event.data?.type === 'releasepass.card-service.refresh' && event.data?.operation_id === operation) snapshot();
+});
+send('ready'); setInterval(() => { if (!document.hidden) snapshot(); },10000);
+</script></body></html>

@@ -1,5 +1,19 @@
 # APDU v1 — identity baseline và mở rộng phase 3–6
 
+## Bổ sung: mở khóa lượt thử, giữ nguyên PIN (2026-12-22)
+
+Khác với quên PIN (chủ thẻ đặt PIN mới qua đường khôi phục K), luồng này chỉ đặt lại số lượt thử OwnerPIN sau khi Admin duyệt; không đọc hoặc đổi PIN, không thay K, salt, hồ sơ, ảnh hay khóa ECDSA.
+
+| INS | Nội dung | Kết quả |
+| --- | --- | --- |
+| 7B | Bắt đầu khi thẻ đã hết lượt thử | Nonce 32 byte, PIN generation 4 byte, unlock counter 4 byte, độ dài/chữ ký ECDSA của thẻ |
+| 7C | Backend envelope có domain `RP/PIN-UNLOCK/v1\0`, đúng thẻ/chủ thẻ/khóa/generation/counter/nonce | Mở lại 3 lượt bằng PIN cũ; trả counter mới và chữ ký xác nhận |
+| 7D | Nonce enrollment 32 byte | Chữ ký `RP/PIN-UNLOCK-SUPPORT/v1\0` xác nhận khả năng khi cấp thẻ |
+
+Ba lệnh dùng Extended APDU. GET_CAPABILITIES giữ 14 byte cũ, thêm byte thứ 15 bằng 1 cho applet hỗ trợ. Backend chỉ ghi nhận khả năng khi đã xác minh bằng chứng ký. Thẻ cũ không có lệnh này trả không hỗ trợ; không nạp CAP mới lên NVM đã cấp.
+
+7C lưu journal STAGED/counter/hash vé bền trước reset lượt thử. Sau ngắt nguồn, cùng vé hoàn tất đối soát trước thao tác PIN; vé đã hoàn tất chỉ trả lại biên nhận, không mở khóa lần nữa. Backend yêu cầu chủ thẻ + Admin duyệt riêng, xác minh biên nhận trước ghi hoàn tất; không làm mới hạn PIN hoặc hủy approval.
+
 Applet V2 giữ byte format identity v1, bổ sung capability INS 15, nonce/grant INS 75/76 và archive ACK INS 43. Các lệnh dữ liệu/ký cần grant riêng. Xem [CARD_CONTROLS.md](CARD_CONTROLS.md).
 
 Package AID `F052454C50415353`; ReleasePass applet `F052454C5041535301`; applet chẩn đoán riêng `F052454C5041535302`.
@@ -24,6 +38,8 @@ Các lệnh identity dùng CLA 80, P1=P2=00. Bộ lệnh bổ sung và codec P1=
 `GET_INFO` chưa cá nhân hóa trả cardId/userId bằng 0 và keyVersion 0. Backend không nhận một public key chỉ vì host gửi lên; phải kiểm tra proof gắn đúng ticket và trust anchor.
 
 ## Byte encoding
+
+Card ID mới là serial hệ thống `RP-2026A-0001`: 13 byte ASCII nối 3 byte NUL trong vùng `cardId[16]`. UUID của thẻ cũ vẫn dùng 16 byte UUID như trước; không viết lại thẻ đã cấp. `GET_INFO`, ticket, descriptor và chữ ký đều dùng cùng vùng identity 16 byte. Các ID khác vẫn là UUID. Xem [quy tắc cấp serial](../management-web-ReleasePass/docs/CARD_SERIALS.md).
 
 Chuỗi domain sau đây có byte NUL cuối như biểu diễn `\0`; không thêm NUL khác, không hash trước khi gọi ALG_ECDSA_SHA_256.
 
